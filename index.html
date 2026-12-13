@@ -769,7 +769,7 @@
     // =====================================================================
     // URL WEB APP (/exec) GOOGLE APPS SCRIPT
     // =====================================================================
-    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwJGo_WjpQLJ_nR1TLGevTGVUW5--i-MCj3w_Oj6EQMZzcDvN8JxXHKt5Uo62LtLY4O/exec';
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzDcCAEsM1h_tyOF7T9uSBEvx_OAd-R89qVbrxi1Bgvqwo1PI7J8DInrcTpwzYgHD24/exec';
 
     (function initGasBridge() {
       function createRunner(successFn, failureFn) {
@@ -787,7 +787,14 @@
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ action: String(prop), args: args })
               })
-                .then(res => res.json())
+                .then(async res => {
+                  const text = await res.text();
+                  try {
+                    return JSON.parse(text);
+                  } catch (e) {
+                    throw new Error('Respons server bukan JSON valid.');
+                  }
+                })
                 .then(data => { if (successFn) successFn(data); })
                 .catch(err => { if (failureFn) failureFn(err); });
             };
@@ -823,7 +830,7 @@
       });
     }
 
-    const SESI_LOGIN_STORAGE_KEY = 'k3_babat_user_session_v2';
+    const SESI_LOGIN_STORAGE_KEY = 'k3_madiun_user_session_v1';
     let daftarMasterBarang = [];
     let daftarSeluruhAlat = [];
     let daftarRiwayatPemeriksaan = [];
@@ -835,10 +842,22 @@
 
     document.addEventListener('DOMContentLoaded', function () {
       setDefaultKondisiBaik();
+      setDefaultTanggalRiwayat_();
       document.getElementById('formAlatK3').addEventListener('submit', tanganiSubmitForm);
       document.getElementById('formRiwayatPemeriksaan').addEventListener('submit', tanganiSubmitRiwayat);
       pulihkanSesiLoginSaatReload();
     });
+
+    function setDefaultTanggalRiwayat_() {
+      const el = document.getElementById('riwTanggal');
+      if (el && !el.value) {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        el.value = `${yyyy}-${mm}-${dd}`;
+      }
+    }
 
     function simpanSesiUserKeStorage_(user) {
       try { if (user && (user.nip || user.nama)) localStorage.setItem(SESI_LOGIN_STORAGE_KEY, JSON.stringify(user)); } catch (e) {}
@@ -1113,7 +1132,6 @@
       const sudahAda = new Set();
       const unitsUser = getDaftarUnitUser_();
 
-      // Prioritaskan unit/GI penugasan dari MasterUser agar tetap muncul di dropdown meski alatnya masih 0
       unitsUser.forEach(u => {
         const lbl = String(u.label || '').trim();
         if (lbl && lbl !== '-' && !sudahAda.has(lbl.toLowerCase())) {
@@ -1416,7 +1434,7 @@
       if (isDashboard || isRiwayat || isDaftar || isAnalisa) {
         muatDaftarSeluruhAlat(true);
         if (isDashboard) muatStatusNotifikasiExpired();
-        if (isRiwayat) muatRiwayatPemeriksaan();
+        if (isRiwayat) { setDefaultTanggalRiwayat_(); muatRiwayatPemeriksaan(); }
       } else if (isMasterUser) muatDaftarMasterUser();
     }
 
@@ -1559,6 +1577,7 @@
           if (!res || res.status !== 'success') { notif.className='small text-danger'; notif.textContent=(res && res.message)||'Gagal menyimpan riwayat.'; return; }
           notif.className='small text-success'; notif.textContent=res.message;
           document.getElementById('formRiwayatPemeriksaan').reset();
+          setDefaultTanggalRiwayat_();
           isiPilihanAlatRiwayat(); muatRiwayatPemeriksaan();
         }).withFailureHandler(err => { btn.disabled=false; btn.textContent='Simpan Riwayat'; notif.className='small text-danger'; notif.textContent='Error: '+err.message; }).simpanRiwayatPemeriksaan(payload);
       } catch (err) { btn.disabled=false; btn.textContent='Simpan Riwayat'; notif.className='small text-danger'; notif.textContent=err.message; }
