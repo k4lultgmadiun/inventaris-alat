@@ -88,6 +88,31 @@
       border-radius: 12px;
       padding: 10px 14px;
       font-size: 0.8rem;
+      min-width: 240px;
+    }
+
+    .session-unit-select {
+      background-color: rgba(15, 23, 42, 0.65);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      font-size: 0.76rem;
+      padding: 4px 8px;
+      margin-top: 6px;
+      width: 100%;
+    }
+    .session-unit-select option {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+
+    .multi-unit-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(15, 118, 110, 0.28);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
     }
 
     .top-tabs-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
@@ -314,6 +339,9 @@
       <div class="session-box">
         <div class="fw-semibold" id="infoUserLogin">-</div>
         <div class="text-white-50" style="font-size: 0.74rem;" id="infoUnitUserLogin">-</div>
+        <div id="wadahPilihUnitHeader" style="display: none;">
+          <select id="selectUnitHeader" class="session-unit-select" aria-label="Pilih Unit Aktif" onchange="pilihUnitAktifUser(this.value)"></select>
+        </div>
         <button type="button" class="btn btn-sm btn-outline-light mt-2 py-0 px-2" style="font-size: 0.74rem;" onclick="logoutUser()">Keluar</button>
       </div>
     </header>
@@ -342,6 +370,12 @@
               <h2 class="section-title">Unit &amp; Nama Barang Standar</h2>
               <p class="section-desc">Hierarki Pusat, Unit Induk, Unit Pelaksana, Unit Layanan &amp; Gardu Induk (jika Gardu Induk "-", otomatis mengikuti unit di kirinya)</p>
             </div>
+          </div>
+
+          <div id="boxPilihUnitInput" class="multi-unit-box" style="display: none;">
+            <label for="selectUnitInput" class="form-label mb-1 text-dark">Pilih Unit / Gardu Induk Penugasan Anda *</label>
+            <select id="selectUnitInput" class="form-select form-select-sm bg-white" onchange="pilihUnitAktifUser(this.value)"></select>
+            <div class="small text-muted mt-1">Akun Anda terdaftar di beberapa Unit/GI. Pilih unit tujuan sebelum menyimpan data alat.</div>
           </div>
 
           <div class="row g-3 mb-3">
@@ -733,11 +767,10 @@
 
   <script>
     // =====================================================================
-    // GANTI DENGAN URL WEB APP (/exec) GOOGLE APPS SCRIPT MILIK KAMU
+    // URL WEB APP (/exec) GOOGLE APPS SCRIPT
     // =====================================================================
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzDcCAEsM1h_tyOF7T9uSBEvx_OAd-R89qVbrxi1Bgvqwo1PI7J8DInrcTpwzYgHD24/exec';
 
-    // Bridge otomatis agar google.script.run berjalan mulus di GitHub Pages
     (function initGasBridge() {
       function createRunner(successFn, failureFn) {
         return new Proxy({}, {
@@ -768,7 +801,6 @@
       });
     })();
 
-    // Helper kompres foto otomatis di browser sebelum dikirim ke Drive
     function kompresGambarKeBase64_(file, maxWidth = 1000, quality = 0.75) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -791,12 +823,13 @@
       });
     }
 
-    const SESI_LOGIN_STORAGE_KEY = 'k3_babat_user_session_v1';
+    const SESI_LOGIN_STORAGE_KEY = 'k3_babat_user_session_v2';
     let daftarMasterBarang = [];
     let daftarSeluruhAlat = [];
     let daftarRiwayatPemeriksaan = [];
     let daftarMasterUser = [];
     let userLoginAktif = null;
+    let indexUnitAktif = 0;
     let sedangDuplikatLangsung = false;
     let kondisiDisetOtomatisExpired = false;
 
@@ -824,20 +857,100 @@
       try { localStorage.removeItem(SESI_LOGIN_STORAGE_KEY); } catch (e) {}
     }
 
+    function getDaftarUnitUser_() {
+      if (!userLoginAktif) return [];
+      if (Array.isArray(userLoginAktif.units) && userLoginAktif.units.length > 0) {
+        return userLoginAktif.units;
+      }
+      return [{
+        pusat: userLoginAktif.pusat || 'PLN Pusat',
+        unitInduk: userLoginAktif.unitInduk || '',
+        unitPelaksana: userLoginAktif.unitPelaksana || '',
+        unitLayanan: userLoginAktif.unitLayanan || '',
+        garduInduk: userLoginAktif.garduInduk || '-',
+        label: [userLoginAktif.garduInduk, userLoginAktif.unitLayanan, userLoginAktif.unitPelaksana, userLoginAktif.unitInduk, userLoginAktif.pusat]
+          .map(v => String(v || '').trim())
+          .find(v => v && v !== '-') || 'PLN Pusat'
+      }];
+    }
+
+    function getUnitTerpilihUser_() {
+      const units = getDaftarUnitUser_();
+      if (!units.length) return userLoginAktif || {};
+      return units[indexUnitAktif] || units[0];
+    }
+
+    function formatLabelUnitLengkap_(u) {
+      const utama = u.label || [u.garduInduk, u.unitLayanan, u.unitPelaksana, u.unitInduk, u.pusat].find(v => v && v !== '-') || 'PLN Pusat';
+      const detail = [u.unitInduk, u.unitPelaksana, u.unitLayanan, u.garduInduk].filter(v => v && v !== '-' && v !== utama);
+      return detail.length ? `${utama} (${detail.join(' / ')})` : utama;
+    }
+
+    function renderDropdownMultiUnitUser_() {
+      const units = getDaftarUnitUser_();
+      const wadahHeader = document.getElementById('wadahPilihUnitHeader');
+      const selectHeader = document.getElementById('selectUnitHeader');
+      const boxInput = document.getElementById('boxPilihUnitInput');
+      const selectInput = document.getElementById('selectUnitInput');
+
+      if (units.length > 1) {
+        const optionsHtml = units.map((u, idx) =>
+          `<option value="${idx}" ${idx === indexUnitAktif ? 'selected' : ''}>${escapeHtml(formatLabelUnitLengkap_(u))}</option>`
+        ).join('');
+
+        if (wadahHeader && selectHeader) {
+          selectHeader.innerHTML = optionsHtml;
+          wadahHeader.style.display = 'block';
+        }
+        if (boxInput && selectInput) {
+          selectInput.innerHTML = optionsHtml;
+          boxInput.style.display = 'block';
+        }
+      } else {
+        if (wadahHeader) wadahHeader.style.display = 'none';
+        if (boxInput) boxInput.style.display = 'none';
+      }
+    }
+
+    function pilihUnitAktifUser(idxStr) {
+      const units = getDaftarUnitUser_();
+      const idx = Number(idxStr);
+      if (Number.isNaN(idx) || idx < 0 || idx >= units.length) return;
+      indexUnitAktif = idx;
+
+      const selectHeader = document.getElementById('selectUnitHeader');
+      const selectInput = document.getElementById('selectUnitInput');
+      if (selectHeader) selectHeader.value = String(idx);
+      if (selectInput) selectInput.value = String(idx);
+
+      terapkanUnitUserLogin();
+      perbaruiInfoHeaderUser_();
+    }
+
+    function perbaruiInfoHeaderUser_() {
+      if (!userLoginAktif) return;
+      const units = getDaftarUnitUser_();
+      const aktif = getUnitTerpilihUser_();
+      document.getElementById('infoUserLogin').textContent = `${userLoginAktif.nama || '-'} (${userLoginAktif.nip || '-'})`;
+      const pathAktif = [aktif.pusat, aktif.unitInduk, aktif.unitPelaksana, aktif.unitLayanan, aktif.garduInduk]
+        .filter(v => v && v !== '-')
+        .join(' • ');
+      document.getElementById('infoUnitUserLogin').textContent = units.length > 1
+        ? `Aktif (${units.length} Unit): ${pathAktif}`
+        : pathAktif;
+    }
+
     function aktifkanTampilanSetelahLogin(user) {
       userLoginAktif = user;
+      indexUnitAktif = 0;
+      renderDropdownMultiUnitUser_();
       terapkanUnitUserLogin();
       perbaruiHakAksesTabMasterUser();
       pindahTab('input');
 
       document.getElementById('halamanLogin').style.display = 'none';
       document.getElementById('aplikasiUtama').style.display = 'block';
-
-      document.getElementById('infoUserLogin').textContent = `${userLoginAktif.nama || '-'} (${userLoginAktif.nip || '-'})`;
-      document.getElementById('infoUnitUserLogin').textContent =
-        [userLoginAktif.pusat, userLoginAktif.unitInduk, userLoginAktif.unitPelaksana, userLoginAktif.unitLayanan, userLoginAktif.garduInduk]
-          .filter(v => v && v !== '-')
-          .join(' • ');
+      perbaruiInfoHeaderUser_();
 
       muatDaftarBarang();
       muatDaftarSeluruhAlat(false);
@@ -865,13 +978,13 @@
       return (!s || s === '-' || isNilaiKondisiBukanUnit_(s) || isUrlFotoBukanKondisi_(s)) ? '' : s.toLowerCase();
     }
 
-    function getLevelUnitUser_() {
-      if (!userLoginAktif) return 0;
-      const uPusat = normUnit_(userLoginAktif.pusat);
-      const uInduk = normUnit_(userLoginAktif.unitInduk);
-      const uPelaksana = normUnit_(userLoginAktif.unitPelaksana);
-      const uLayanan = normUnit_(userLoginAktif.unitLayanan);
-      const uGardu = normUnit_(userLoginAktif.garduInduk);
+    function getLevelSingleUnit_(u) {
+      if (!u) return 0;
+      const uPusat = normUnit_(u.pusat);
+      const uInduk = normUnit_(u.unitInduk);
+      const uPelaksana = normUnit_(u.unitPelaksana);
+      const uLayanan = normUnit_(u.unitLayanan);
+      const uGardu = normUnit_(u.garduInduk);
 
       if (uGardu) return 4;
       if (uLayanan) return 3;
@@ -879,6 +992,12 @@
       if (uInduk && uInduk !== 'pln pusat' && uInduk !== 'pusat') return 1;
       if (uPusat || uInduk === 'pln pusat' || uInduk === 'pusat') return 0;
       return 0;
+    }
+
+    function getLevelUnitUser_() {
+      const units = getDaftarUnitUser_();
+      if (!units.length) return 0;
+      return Math.min(...units.map(u => getLevelSingleUnit_(u)));
     }
 
     function isUserPusatLogin() { return getLevelUnitUser_() === 0; }
@@ -930,6 +1049,7 @@
     function logoutUser() {
       hapusSesiUserDariStorage_();
       userLoginAktif = null;
+      indexUnitAktif = 0;
       daftarMasterUser = [];
       perbaruiHakAksesTabMasterUser();
       document.getElementById('formLoginNip').reset();
@@ -940,44 +1060,49 @@
 
     function terapkanUnitUserLogin() {
       if (!userLoginAktif) return;
-      document.getElementById('pusat').value = userLoginAktif.pusat || 'PLN Pusat';
-      document.getElementById('unitInduk').value = userLoginAktif.unitInduk || '';
-      document.getElementById('unitPelaksana').value = userLoginAktif.unitPelaksana || '';
-      document.getElementById('unitLayanan').value = userLoginAktif.unitLayanan || '';
-      document.getElementById('garduInduk').value = userLoginAktif.garduInduk || '-';
+      const u = getUnitTerpilihUser_();
+      document.getElementById('pusat').value = u.pusat || 'PLN Pusat';
+      document.getElementById('unitInduk').value = u.unitInduk || '';
+      document.getElementById('unitPelaksana').value = u.unitPelaksana || '';
+      document.getElementById('unitLayanan').value = u.unitLayanan || '';
+      document.getElementById('garduInduk').value = u.garduInduk || '-';
       perbaruiInfoUnitPemilik();
+    }
+
+    function isItemCocokSingleUnit_(item, u) {
+      const levelUser = getLevelSingleUnit_(u);
+      if (levelUser === 0) return true;
+
+      const uPusat = normUnit_(u.pusat);
+      const uInduk = normUnit_(u.unitInduk);
+      const uPelaksana = normUnit_(u.unitPelaksana);
+      const uLayanan = normUnit_(u.unitLayanan);
+      const uGardu = normUnit_(u.garduInduk);
+
+      const iPusat = normUnit_(item.pusat);
+      const iInduk = normUnit_(item.unitInduk);
+      const iPelaksana = normUnit_(item.unitPelaksana);
+      const iLayanan = normUnit_(item.unitLayanan);
+      const iGardu = normUnit_(item.garduInduk);
+
+      if (uInduk && iInduk !== uInduk) return false;
+      if (uPelaksana && iPelaksana !== uPelaksana) return false;
+      if (uLayanan && iLayanan !== uLayanan) return false;
+      if (uGardu && iGardu !== uGardu) return false;
+
+      if (levelUser >= 1 && !iInduk) return false;
+      if (levelUser >= 2 && !iPelaksana) return false;
+      if (levelUser >= 3 && !iLayanan) return false;
+      if (levelUser >= 4 && !iGardu) return false;
+      if (uPusat && iPusat && iPusat !== uPusat && levelUser === 1) return false;
+      return true;
     }
 
     function filterAlatSesuaiHakUnitUser(listAlat) {
       if (!userLoginAktif) return listAlat.slice();
-      const levelUser = getLevelUnitUser_();
-      if (levelUser === 0) return listAlat.slice();
-
-      const uPusat = normUnit_(userLoginAktif.pusat);
-      const uInduk = normUnit_(userLoginAktif.unitInduk);
-      const uPelaksana = normUnit_(userLoginAktif.unitPelaksana);
-      const uLayanan = normUnit_(userLoginAktif.unitLayanan);
-      const uGardu = normUnit_(userLoginAktif.garduInduk);
-
-      return listAlat.filter(item => {
-        const iPusat = normUnit_(item.pusat);
-        const iInduk = normUnit_(item.unitInduk);
-        const iPelaksana = normUnit_(item.unitPelaksana);
-        const iLayanan = normUnit_(item.unitLayanan);
-        const iGardu = normUnit_(item.garduInduk);
-
-        if (uInduk && iInduk !== uInduk) return false;
-        if (uPelaksana && iPelaksana !== uPelaksana) return false;
-        if (uLayanan && iLayanan !== uLayanan) return false;
-        if (uGardu && iGardu !== uGardu) return false;
-
-        if (levelUser >= 1 && !iInduk) return false;
-        if (levelUser >= 2 && !iPelaksana) return false;
-        if (levelUser >= 3 && !iLayanan) return false;
-        if (levelUser >= 4 && !iGardu) return false;
-        if (uPusat && iPusat && iPusat !== uPusat && levelUser === 1) return false;
-        return true;
-      });
+      const units = getDaftarUnitUser_();
+      if (!units.length) return listAlat.slice();
+      return listAlat.filter(item => units.some(u => isItemCocokSingleUnit_(item, u)));
     }
 
     function perbaruiOpsiFilterUnit(alatBerhak) {
@@ -986,10 +1111,20 @@
       const pilihanSebelumnya = selectUnit.value;
       const daftarUnitUnik = [];
       const sudahAda = new Set();
+      const unitsUser = getDaftarUnitUser_();
+
+      // Prioritaskan unit/GI penugasan dari MasterUser agar tetap muncul di dropdown meski alatnya masih 0
+      unitsUser.forEach(u => {
+        const lbl = String(u.label || '').trim();
+        if (lbl && lbl !== '-' && !sudahAda.has(lbl.toLowerCase())) {
+          sudahAda.add(lbl.toLowerCase());
+          daftarUnitUnik.push(lbl);
+        }
+      });
 
       if (isUserPusatLogin()) {
         const labelPusat = (userLoginAktif && userLoginAktif.pusat) ? String(userLoginAktif.pusat).trim() : 'PLN Pusat';
-        if (labelPusat && !isNilaiKondisiBukanUnit_(labelPusat) && !isUrlFotoBukanKondisi_(labelPusat)) {
+        if (labelPusat && !isNilaiKondisiBukanUnit_(labelPusat) && !isUrlFotoBukanKondisi_(labelPusat) && !sudahAda.has(labelPusat.toLowerCase())) {
           sudahAda.add(labelPusat.toLowerCase());
           daftarUnitUnik.push(labelPusat);
         }
@@ -1004,7 +1139,11 @@
         }
       });
 
-      selectUnit.innerHTML = '<option value="">Semua Unit (Sesuai Hak Akses)</option>';
+      const labelSemua = unitsUser.length > 1
+        ? `Semua Unit (${unitsUser.length} Unit/GI Penugasan)`
+        : 'Semua Unit (Sesuai Hak Akses)';
+
+      selectUnit.innerHTML = `<option value="">${escapeHtml(labelSemua)}</option>`;
       daftarUnitUnik.forEach(u => {
         const opt = document.createElement('option');
         opt.value = u;
@@ -1516,7 +1655,9 @@
       const el = document.getElementById('filterDashboardUnit');
       if (!el) return;
       const sebelumnya = el.value;
-      const unit = [...new Set((data || []).map(ambilLabelUnitDashboard))].sort((a,b) => a.localeCompare(b,'id'));
+      const setUnit = new Set((data || []).map(ambilLabelUnitDashboard));
+      getDaftarUnitUser_().forEach(u => { if (u.label && u.label !== '-') setUnit.add(u.label); });
+      const unit = [...setUnit].sort((a,b) => a.localeCompare(b,'id'));
       el.innerHTML = '<option value="">Semua Unit (Sesuai Hak Akses)</option>';
       unit.forEach(nama => {
         const opt = document.createElement('option'); opt.value = nama; opt.textContent = nama;
@@ -2012,11 +2153,12 @@
         return;
       }
 
+      const unitTerpilih = getUnitTerpilihUser_();
       const payload = {
-        pusat: userLoginAktif ? (userLoginAktif.pusat || 'PLN Pusat') : (document.getElementById('pusat').value || 'PLN Pusat'),
-        unitInduk: userLoginAktif ? userLoginAktif.unitInduk : document.getElementById('unitInduk').value,
-        unitPelaksana: userLoginAktif ? userLoginAktif.unitPelaksana : document.getElementById('unitPelaksana').value,
-        unitLayanan: userLoginAktif ? userLoginAktif.unitLayanan : document.getElementById('unitLayanan').value,
+        pusat: userLoginAktif ? (unitTerpilih.pusat || 'PLN Pusat') : (document.getElementById('pusat').value || 'PLN Pusat'),
+        unitInduk: userLoginAktif ? unitTerpilih.unitInduk : document.getElementById('unitInduk').value,
+        unitPelaksana: userLoginAktif ? unitTerpilih.unitPelaksana : document.getElementById('unitPelaksana').value,
+        unitLayanan: userLoginAktif ? unitTerpilih.unitLayanan : document.getElementById('unitLayanan').value,
         garduInduk: document.getElementById('garduInduk').value,
         namaBarang: document.getElementById('namaBarang').value,
         merk: document.getElementById('merk').value,
