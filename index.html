@@ -3,203 +3,2104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Input Data Peralatan</title>
+  <title>Input Alat Kerja K3 - ULTG Madiun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f8; margin: 0; padding: 16px; color: #1f2937; }
-    .container { max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    h2 { margin-top: 0; font-size: 1.25rem; color: #111827; }
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px; }
-    input, select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box; }
-    input[readonly] { background-color: #f3f4f6; font-weight: bold; }
-    .status-expired { color: #dc2626; border-color: #fca5a5; background-color: #fef2f2 !important; }
-    .status-baik { color: #16a34a; border-color: #86efac; background-color: #f0fdf4 !important; }
-    button { width: 100%; padding: 12px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 8px; }
-    button:disabled { background: #93c5fd; cursor: not-allowed; }
-    #preview { max-width: 100%; max-height: 200px; margin-top: 10px; border-radius: 8px; display: none; }
-    .table-wrap { margin-top: 24px; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 8px; border-bottom: 1px solid #e5e7eb; text-align: left; }
-    th { background: #f9fafb; }
+    :root {
+      --bg-canvas: #eef2f6;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+      --border-subtle: #e2e8f0;
+      --ring-accent: rgba(15, 118, 110, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(15, 118, 110, 0.08), transparent 42%),
+        radial-gradient(circle at 90% 10%, rgba(217, 119, 6, 0.07), transparent 38%),
+        var(--bg-canvas);
+      color: var(--ink-primary);
+      padding: 28px 14px 96px;
+      min-height: 100vh;
+    }
+
+    .app-shell { max-width: 1040px; margin: 0 auto; }
+
+    .login-card {
+      max-width: 440px;
+      margin: 48px auto;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 16px 35px -18px rgba(15, 23, 42, 0.25);
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 24px 28px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      color: #99f6e4;
+    }
+
+    .hero-dot { width: 7px; height: 7px; border-radius: 50%; background: #fbbf24; }
+    .hero-title { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
+    .hero-subtitle { font-size: 0.875rem; color: rgba(255, 255, 255, 0.78); margin: 0; }
+
+    .session-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+    }
+
+    .top-tabs-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+
+    .nav-tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-secondary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab-btn:hover { border-color: rgba(15, 118, 110, 0.35); color: var(--ink-primary); background: var(--surface-soft); }
+    .nav-tab-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; box-shadow: 0 6px 16px -6px rgba(15, 118, 110, 0.55); }
+
+    .main-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.15);
+    }
+
+    .section-block { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px dashed var(--border-subtle); }
+    .section-block:last-of-type { border-bottom: none; margin-bottom: 8px; padding-bottom: 8px; }
+
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .section-num {
+      width: 26px; height: 26px; border-radius: 8px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+      font-size: 0.8rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .section-title { font-size: 0.98rem; font-weight: 700; color: var(--ink-primary); margin: 0; }
+    .section-desc { font-size: 0.78rem; color: var(--ink-muted); margin: 0; }
+    .form-label { font-size: 0.82rem; font-weight: 600; color: var(--ink-secondary); margin-bottom: 6px; }
+
+    .form-control, .form-select {
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--surface-soft);
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+      transition: all 0.18s ease;
+    }
+
+    .form-control[readonly], .form-control:disabled { background-color: #e2e8f0; color: #334155; cursor: not-allowed; }
+    .form-control:hover:not([readonly]):not(:disabled), .form-select:hover:not(:disabled) { border-color: #cbd5e1; background-color: #ffffff; }
+    .form-control:focus:not([readonly]):not(:disabled), .form-select:focus:not(:disabled) { background-color: #ffffff; border-color: var(--accent); box-shadow: 0 0 0 3.5px var(--ring-accent); }
+
+    .input-group .form-select { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .input-group .btn { font-size: 0.82rem; font-weight: 600; padding: 0 14px; white-space: nowrap; }
+    .input-group .btn:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+
+    .btn-accent { background-color: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; border-radius: 10px; transition: all 0.18s ease; }
+    .btn-accent:hover, .btn-accent:focus { background-color: var(--accent-hover); border-color: var(--accent-hover); color: #ffffff; transform: translateY(-1px); }
+
+    .btn-outline-accent { color: var(--accent); border-color: rgba(15, 118, 110, 0.35); background: var(--accent-soft); }
+    .btn-outline-accent:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .master-panel {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 14px;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .preview-box {
+      margin-top: 10px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .preview-box img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-subtle); }
+
+    .submit-bar {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .table-custom th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink-secondary);
+      background-color: var(--surface-soft);
+      white-space: nowrap;
+    }
+
+    .table-custom td { font-size: 0.85rem; vertical-align: middle; }
+
+    .kpi-card { background: var(--surface-soft); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px; height: 100%; }
+    .kpi-label { font-size: 0.76rem; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
+    .kpi-value { font-size: 1.55rem; font-weight: 700; color: var(--ink-primary); line-height: 1.2; }
+
+    .bar-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+
+    .dashboard-panel { background: #fff; border: 1px solid var(--border-subtle); border-radius: 14px; padding: 18px; height: 100%; }
+    .dashboard-panel-title { font-size: .92rem; font-weight: 700; margin: 0 0 14px; color: var(--ink-primary); }
+    .dashboard-kpi { position: relative; overflow: hidden; }
+    .dashboard-kpi::after { content: ""; position: absolute; width: 74px; height: 74px; border-radius: 50%; right: -22px; top: -25px; background: rgba(15,118,110,.07); }
+    .dashboard-kpi .kpi-value { font-size: 1.8rem; }
+    .dash-bar-row { display: grid; grid-template-columns: minmax(90px, 1fr) 2fr auto; gap: 10px; align-items: center; margin: 11px 0; font-size: .78rem; }
+    .dash-bar-track { height: 10px; border-radius: 99px; background: #e8eef2; overflow: hidden; }
+    .dash-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg,#0f766e,#14b8a6); }
+    .dash-alert-row { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--border-subtle); font-size:.82rem; }
+    .dash-alert-row:last-child { border-bottom:0; }
+
+    .loading-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px); z-index: 9999; display: none;
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .loading-overlay.active { display: flex; }
+    .loading-card { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 28px 32px; max-width: 380px; width: 100%; text-align: center; box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.4); }
+    .loading-spinner { width: 44px; height: 44px; border: 4px solid var(--accent-soft); border-top-color: var(--accent); border-radius: 50%; margin: 0 auto 14px; animation: putarSpinner 0.8s linear infinite; }
+    @keyframes putarSpinner { to { transform: rotate(360deg); } }
+    .loading-title { font-size: 1rem; font-weight: 700; color: var(--ink-primary); margin-bottom: 4px; }
+    .loading-desc { font-size: 0.84rem; color: var(--ink-secondary); margin: 0; }
+
+    @media (max-width: 576px) {
+      .main-card { padding: 18px; border-radius: 14px; }
+      .hero-banner { padding: 20px; border-radius: 14px; }
+      .hero-title { font-size: 1.25rem; }
+      .input-group { flex-wrap: wrap; }
+      .input-group .form-select { width: 100%; border-radius: 10px !important; margin-bottom: 8px; }
+      .input-group .btn { flex: 1; border-radius: 10px !important; }
+      .dashboard-panel { padding: 14px; }
+      .dash-bar-row { grid-template-columns: 90px 1fr auto; gap: 7px; }
+    }
+
+    .detail-alat-overlay {
+      position: fixed; inset: 0; z-index: 10000; display: none;
+      align-items: center; justify-content: center; padding: 18px;
+      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px);
+    }
+    .detail-alat-overlay.aktif { display: flex; }
+    .detail-alat-modal { width: min(980px, 100%); max-height: 92vh; overflow: auto; background: #fff; border-radius: 18px; box-shadow: 0 24px 70px rgba(15, 23, 42, 0.35); }
+    .detail-alat-header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px; color: #fff; background: linear-gradient(135deg, #0f172a, #134e4a); }
+    .detail-alat-body { padding: 22px; }
+    .detail-alat-foto-wrap { display: flex; align-items: center; justify-content: center; min-height: 180px; margin-bottom: 22px; padding: 12px; border: 1px solid var(--border-subtle); border-radius: 14px; background: #f8fafc; }
+    .detail-alat-foto { display: block; max-width: 100%; max-height: 560px; width: auto; height: auto; object-fit: contain; border-radius: 10px; }
+    .detail-alat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .detail-alat-item { min-width: 0; padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 10px; background: #fff; }
+    .detail-alat-label { margin-bottom: 4px; color: var(--ink-muted); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .035em; }
+    .detail-alat-value { color: var(--ink-primary); font-size: .88rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+    @media (max-width: 576px) {
+      .detail-alat-overlay { padding: 8px; }
+      .detail-alat-modal { max-height: 96vh; border-radius: 13px; }
+      .detail-alat-body { padding: 14px; }
+      .detail-alat-grid { grid-template-columns: 1fr; }
+      .detail-alat-foto { max-height: 420px; }
+    }
   </style>
 </head>
 <body>
-
-<div class="container">
-  <h2>Form Input Peralatan</h2>
-  <form id="alatForm">
-    <div class="form-group">
-      <label>Nama Peralatan</label>
-      <input type="text" id="namaPeralatan" required placeholder="Contoh: APAR Powder 3kg">
+  <div id="loadingScreenInput" class="loading-overlay" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="loading-spinner"></div>
+      <div id="loadingTitleInput" class="loading-title">Menyimpan Data Alat...</div>
+      <p id="loadingDescInput" class="loading-desc">Mohon tunggu, sedang memproses data ke Spreadsheet &amp; Google Drive.</p>
     </div>
-
-    <div class="form-group">
-      <label>Kode / Nomor Seri</label>
-      <input type="text" id="kode" required placeholder="Contoh: APR-001">
-    </div>
-
-    <div class="form-group">
-      <label>Tanggal Expired</label>
-      <input type="date" id="tglExpired" required>
-    </div>
-
-    <div class="form-group">
-      <label>Status Kondisi (Otomatis)</label>
-      <input type="text" id="status" value="Baik" class="status-baik" readonly>
-    </div>
-
-    <div class="form-group">
-      <label>Foto Peralatan</label>
-      <input type="file" id="fotoInput" accept="image/*" capture="environment" required>
-      <img id="preview" alt="Preview Foto">
-    </div>
-
-    <button type="submit" id="btnSubmit">Simpan & Upload</button>
-  </form>
-
-  <div class="table-wrap">
-    <h3>Data Tersimpan</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Nama</th>
-          <th>Expired</th>
-          <th>Status</th>
-          <th>Foto</th>
-        </tr>
-      </thead>
-      <tbody id="dataList">
-        <tr><td colspan="4">Memuat data...</td></tr>
-      </tbody>
-    </table>
   </div>
-</div>
 
-<script>
-  // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT KAMU
-  const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzDcCAEsM1h_tyOF7T9uSBEvx_OAd-R89qVbrxi1Bgvqwo1PI7J8DInrcTpwzYgHD24/exec';
+  <div id="halamanLogin" class="login-card">
+    <div class="hero-badge mb-2">
+      <span class="hero-dot"></span>
+      Login Sistem Inventaris K3
+    </div>
+    <h1 class="h4 fw-bold mb-1">Masuk Aplikasi K3</h1>
+    <p class="text-muted small mb-4">Gunakan NIP sebagai User dan Password sesuai data MasterUser.</p>
 
-  const tglInput = document.getElementById('tglExpired');
-  const statusInput = document.getElementById('status');
-  const fotoInput = document.getElementById('fotoInput');
-  const previewImg = document.getElementById('preview');
-  let compressedBase64 = '';
+    <form id="formLoginNip" onsubmit="tanganiLoginNip(event)">
+      <div class="mb-3">
+        <label for="loginNip" class="form-label">User / NIP</label>
+        <input type="text" id="loginNip" class="form-control" placeholder="Contoh: 9112020P3Y" required>
+      </div>
+      <div class="mb-3">
+        <label for="loginPassword" class="form-label">Password (NIP)</label>
+        <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan NIP" required>
+      </div>
+      <div id="notifLogin" class="small text-danger fw-medium mb-3"></div>
+      <button type="submit" id="btnLoginSubmit" class="btn btn-accent w-100 py-2">Login</button>
+    </form>
+  </div>
 
-  // 1. Cek otomatis status Expired saat tanggal dipilih
-  tglInput.addEventListener('change', () => {
-    if (!tglInput.value) return;
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const expDate = new Date(tglInput.value);
+  <div id="aplikasiUtama" class="app-shell" style="display: none;">
+    <header class="hero-banner">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-dot"></span>
+          Sistem Inventaris K3
+        </div>
+        <h1 class="hero-title">Input Alat Kerja K3</h1>
+        <p class="hero-subtitle">ULTG Madiun — Pendataan Peralatan &amp; Standarisasi Nama Barang</p>
+      </div>
+      <div class="session-box">
+        <div class="fw-semibold" id="infoUserLogin">-</div>
+        <div class="text-white-50" style="font-size: 0.74rem;" id="infoUnitUserLogin">-</div>
+        <button type="button" class="btn btn-sm btn-outline-light mt-2 py-0 px-2" style="font-size: 0.74rem;" onclick="logoutUser()">Keluar</button>
+      </div>
+    </header>
 
-    if (expDate < today) {
-      statusInput.value = 'Expired';
-      statusInput.className = 'status-expired';
-    } else {
-      statusInput.value = 'Baik';
-      statusInput.className = 'status-baik';
-    }
-  });
+    <div class="top-tabs-bar" role="tablist">
+      <button type="button" id="tabBtnInput" class="nav-tab-btn active" onclick="pindahTab('input')"><span>Input Alat</span></button>
+      <button type="button" id="tabBtnDashboard" class="nav-tab-btn" onclick="pindahTab('dashboard')"><span>Dashboard</span></button>
+      <button type="button" id="tabBtnRiwayat" class="nav-tab-btn" onclick="pindahTab('riwayat')"><span>Riwayat Pemeriksaan</span></button>
+      <button type="button" id="tabBtnDaftar" class="nav-tab-btn" onclick="pindahTab('daftar')">
+        <span>Daftar Seluruh Alat</span>
+        <span id="badgeTotalAlatTab" class="badge rounded-pill bg-warning text-dark">0</span>
+      </button>
+      <button type="button" id="tabBtnAnalisa" class="nav-tab-btn" onclick="pindahTab('analisa')"><span>Analisa Data</span></button>
+      <button type="button" id="tabBtnMasterUser" class="nav-tab-btn" style="display: none;" onclick="pindahTab('master_user')">
+        <span>Master User</span>
+        <span id="badgeTotalUserTab" class="badge rounded-pill bg-secondary text-white">0</span>
+      </button>
+    </div>
 
-  // 2. Kompres foto otomatis di browser agar upload ringan & cepat
-  fotoInput.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
+    <main id="kontenTabInput" class="main-card">
+      <form id="formAlatK3">
+        <section class="section-block">
+          <div class="section-header">
+            <span class="section-num">1</span>
+            <div>
+              <h2 class="section-title">Unit &amp; Nama Barang Standar</h2>
+              <p class="section-desc">Hierarki Pusat, Unit Induk, Unit Pelaksana, Unit Layanan &amp; Gardu Induk (jika Gardu Induk "-", otomatis mengikuti unit di kirinya)</p>
+            </div>
+          </div>
 
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const MAX_WIDTH = 800; // Perkecil lebar maksimal ke 800px
-        const scale = MAX_WIDTH / img.width;
-        canvas.width = img.width > MAX_WIDTH ? MAX_WIDTH : img.width;
-        canvas.height = img.width > MAX_WIDTH ? img.height * scale : img.height;
+          <div class="row g-3 mb-3">
+            <div class="col-md-4 col-lg-2">
+              <label for="pusat" class="form-label">Pusat</label>
+              <input type="text" id="pusat" name="pusat" class="form-control" readonly required oninput="perbaruiInfoUnitPemilik()">
+            </div>
+            <div class="col-md-4 col-lg-2">
+              <label for="unitInduk" class="form-label">Unit Induk</label>
+              <input type="text" id="unitInduk" name="unitInduk" class="form-control" readonly oninput="perbaruiInfoUnitPemilik()">
+            </div>
+            <div class="col-md-4 col-lg-3">
+              <label for="unitPelaksana" class="form-label">Unit Pelaksana</label>
+              <input type="text" id="unitPelaksana" name="unitPelaksana" class="form-control" readonly oninput="perbaruiInfoUnitPemilik()">
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <label for="unitLayanan" class="form-label">Unit Layanan</label>
+              <input type="text" id="unitLayanan" name="unitLayanan" class="form-control" readonly oninput="perbaruiInfoUnitPemilik()">
+            </div>
+            <div class="col-md-6 col-lg-2">
+              <label for="garduInduk" class="form-label">Gardu Induk</label>
+              <input type="text" id="garduInduk" name="garduInduk" class="form-control" value="-" placeholder="- jika ikut unit kiri" oninput="perbaruiInfoUnitPemilik()">
+            </div>
+            <div class="col-12">
+              <div id="infoUnitPemilik" class="small text-muted">Pemilik / posisi unit aktif: <strong>-</strong></div>
+            </div>
+          </div>
 
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          <label for="namaBarang" class="form-label">Nama Barang (Standar) *</label>
 
-        compressedBase64 = canvas.toDataURL('image/jpeg', 0.7); // Kualitas 70%
-        previewImg.src = compressedBase64;
-        previewImg.style.display = 'block';
-      };
-      img.src = event.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
+          <div class="input-group">
+            <select id="namaBarang" name="namaBarang" class="form-select" required onchange="cekDuplikasiNamaDanSerialLangsung()">
+              <option value="">-- Memuat daftar barang... --</option>
+            </select>
+            <button type="button" class="btn btn-outline-accent" onclick="bukaPanelMaster('tambah')">+ Tambah</button>
+            <button type="button" class="btn btn-outline-secondary" onclick="bukaPanelMaster('edit')">Edit</button>
+          </div>
 
-  // 3. Kirim data ke Apps Script (Sheets + Drive)
-  document.getElementById('alatForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById('btnSubmit');
-    btn.disabled = true;
-    btn.textContent = 'Mengunggah...';
+          <div id="panelMasterBarang" class="master-panel" style="display: none;">
+            <h6 id="judulPanelMaster" class="mb-3 fw-bold">Kelola Nama Barang Standar</h6>
 
-    const payload = {
-      namaPeralatan: document.getElementById('namaPeralatan').value,
-      kode: document.getElementById('kode').value,
-      tglExpired: tglInput.value,
-      status: statusInput.value,
-      fotoName: `${document.getElementById('kode').value}_${Date.now()}.jpg`,
-      fotoBase64: compressedBase64
-    };
+            <div id="formTambahMaster">
+              <div class="row g-2 mb-3">
+                <div class="col-md-7">
+                  <label for="inputNamaBarangBaru" class="form-label mb-1">Nama Barang Baru</label>
+                  <input type="text" id="inputNamaBarangBaru" class="form-control form-control-sm" placeholder="Contoh: Tang Kombinasi Insulated 1000V">
+                </div>
+                <div class="col-md-5">
+                  <label for="inputKategoriBaru" class="form-label mb-1">Kategori (Opsional)</label>
+                  <input type="text" id="inputKategoriBaru" class="form-control form-control-sm" placeholder="Contoh: APD / Tools / Alat Ukur">
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" id="btnSimpanMasterBaru" class="btn btn-sm btn-accent" onclick="simpanMasterBaru()">Simpan ke Standar</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="tutupPanelMaster()">Tutup</button>
+              </div>
+            </div>
 
-    try {
-      // Gunakan Content-Type text/plain agar tidak diblokir CORS oleh browser
-      const res = await fetch(WEB_APP_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      const result = await res.json();
+            <div id="formEditMaster" style="display: none;">
+              <div class="mb-2">
+                <label for="pilihItemEdit" class="form-label mb-1">Pilih Barang yang Akan Diedit</label>
+                <select id="pilihItemEdit" class="form-select form-select-sm" onchange="isiFormEditDariPilihan()"></select>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-md-7">
+                  <label for="inputNamaBarangEdit" class="form-label mb-1">Nama Barang Baru</label>
+                  <input type="text" id="inputNamaBarangEdit" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-5">
+                  <label for="inputKategoriEdit" class="form-label mb-1">Kategori (Opsional)</label>
+                  <input type="text" id="inputKategoriEdit" class="form-control form-control-sm">
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" id="btnSimpanMasterEdit" class="btn btn-sm btn-accent" onclick="simpanMasterEdit()">Update Standar</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="tutupPanelMaster()">Tutup</button>
+              </div>
+            </div>
 
-      if (result.status === 'success') {
-        alert('Data dan foto berhasil disimpan!');
-        document.getElementById('alatForm').reset();
-        statusInput.value = 'Baik';
-        statusInput.className = 'status-baik';
-        previewImg.style.display = 'none';
-        compressedBase64 = '';
-        loadData();
-      } else {
-        alert('Gagal: ' + result.message);
+            <div id="notifMaster" class="small mt-2 fw-medium"></div>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-header">
+            <span class="section-num">2</span>
+            <div>
+              <h2 class="section-title">Identitas &amp; Spesifikasi Teknis</h2>
+              <p class="section-desc">Detail pabrikan, nomor seri, serta ukuran/kapasitas alat</p>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-4"><label for="merk" class="form-label">Merk</label><input type="text" id="merk" name="merk" class="form-control" placeholder="Contoh: Fluke / Petzl"></div>
+            <div class="col-md-4"><label for="tipe" class="form-label">Tipe</label><input type="text" id="tipe" name="tipe" class="form-control" placeholder="Contoh: 17B+"></div>
+            <div class="col-md-4">
+              <label for="serialNumber" class="form-label">Serial Number</label>
+              <input type="text" id="serialNumber" name="serialNumber" class="form-control" placeholder="Nomor seri unit" oninput="cekDuplikasiNamaDanSerialLangsung()" onchange="cekDuplikasiNamaDanSerialLangsung()">
+              <div id="notifDuplikasiLangsung" class="alert alert-danger py-2 px-3 mt-2 mb-0 small fw-semibold" role="alert" style="display: none;"></div>
+            </div>
+            <div class="col-md-4"><label for="madeIn" class="form-label">Made In</label><input type="text" id="madeIn" name="madeIn" class="form-control" placeholder="Contoh: Jepang / Jerman"></div>
+            <div class="col-md-4"><label for="akurasi" class="form-label">Akurasi</label><input type="text" id="akurasi" name="akurasi" class="form-control" placeholder="Contoh: ±0.5%"></div>
+            <div class="col-md-4"><label for="rangePengukuran" class="form-label">Range Pengukuran</label><input type="text" id="rangePengukuran" name="rangePengukuran" class="form-control" placeholder="Contoh: 0 - 1000 V"></div>
+            <div class="col-md-4"><label for="berat" class="form-label">Berat</label><input type="text" id="berat" name="berat" class="form-control" placeholder="Contoh: 1.2 kg"></div>
+            <div class="col-md-4"><label for="dimension" class="form-label">Dimension</label><input type="text" id="dimension" name="dimension" class="form-control" placeholder="Contoh: 20 x 10 x 5 cm"></div>
+            <div class="col-md-4"><label for="power" class="form-label">Power</label><input type="text" id="power" name="power" class="form-control" placeholder="Contoh: 2x AA / Baterai"></div>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-header">
+            <span class="section-num">3</span>
+            <div>
+              <h2 class="section-title">Masa Pakai, Dokumen &amp; Kalibrasi</h2>
+              <p class="section-desc">Informasi tahun, kedaluwarsa, kelengkapan manual, dan status kalibrasi</p>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-4"><label for="tahunPerolehan" class="form-label">Tahun Perolehan</label><input type="text" id="tahunPerolehan" name="tahunPerolehan" class="form-control" placeholder="Contoh: 2024"></div>
+            <div class="col-md-4"><label for="tahunProduksi" class="form-label">Tahun Produksi</label><input type="text" id="tahunProduksi" name="tahunProduksi" class="form-control" placeholder="Contoh: 2023"></div>
+            <div class="col-md-4">
+              <label for="exp" class="form-label">Exp</label>
+              <input type="text" id="exp" name="exp" class="form-control" placeholder="DD/MM/YYYY atau YYYY" oninput="cekExpiredOtomatisKondisi()" onchange="cekExpiredOtomatisKondisi()">
+            </div>
+            <div class="col-md-6"><label for="userManual" class="form-label">User Manual</label><input type="text" id="userManual" name="userManual" class="form-control" placeholder="Ada / Tidak ada / Link"></div>
+            <div class="col-md-6"><label for="kalibrasi" class="form-label">Kalibrasi</label><input type="text" id="kalibrasi" name="kalibrasi" class="form-control" placeholder="Status / tanggal kalibrasi"></div>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-header">
+            <span class="section-num">4</span>
+            <div>
+              <h2 class="section-title">Foto &amp; Kondisi Alat</h2>
+              <p class="section-desc">Dokumentasi visual, kondisi terkini, dan catatan tambahan</p>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="kondisi" class="form-label">Kondisi</label>
+              <select id="kondisi" name="kondisi" class="form-select" onchange="tandaiKondisiManual()">
+                <option value="">-- Pilih Kondisi --</option>
+                <option value="Baik" selected>Baik</option>
+                <option value="Expired">Expired</option>
+                <option value="Kurang Baik / Perlu Perbaikan">Kurang Baik / Perlu Perbaikan</option>
+                <option value="Rusak / Tidak Layak">Rusak / Tidak Layak</option>
+              </select>
+            </div>
+            <div class="col-md-6"><label for="keterangan" class="form-label">Keterangan</label><input type="text" id="keterangan" name="keterangan" class="form-control" placeholder="Lokasi simpan atau catatan khusus"></div>
+            <div class="col-12">
+              <label for="fotoFile" class="form-label">Foto Alat (Opsional)</label>
+              <input type="file" id="fotoFile" accept="image/*" class="form-control" onchange="tampilkanPreviewFoto()">
+              <div id="previewFotoBox" class="preview-box">
+                <img id="previewFotoImg" src="" alt="Preview Foto Alat">
+                <div>
+                  <div id="previewFotoNama" class="small fw-semibold"></div>
+                  <div class="text-muted" style="font-size: 0.76rem;">Akan otomatis dikompres &amp; diunggah ke Google Drive saat disimpan</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="submit-bar">
+          <div id="statusSubmit" class="small fw-medium"></div>
+          <button type="submit" id="btnSubmitForm" class="btn btn-accent px-4 py-2">Simpan Data Alat</button>
+        </div>
+      </form>
+    </main>
+
+    <section id="kontenTabDashboard" class="main-card" style="display: none;">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h2 class="section-title mb-1">Dashboard Monitoring Inventaris K3</h2>
+          <p class="section-desc" id="infoDashboard">Ringkasan kondisi, masa berlaku, dan distribusi alat sesuai hak akses user</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-accent" onclick="muatDaftarSeluruhAlat(true)">Refresh Dashboard</button>
+      </div>
+      <div class="row g-2 mb-3 align-items-end">
+        <div class="col-md-5">
+          <label for="filterDashboardUnit" class="form-label">Filter Unit Pemilik</label>
+          <select id="filterDashboardUnit" class="form-select" onchange="renderDashboardMonitoring()">
+            <option value="">Semua Unit (Sesuai Hak Akses)</option>
+          </select>
+        </div>
+        <div class="col-md-7 text-md-end small text-muted" id="dashboardLastUpdate">Data belum dimuat</div>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-lg-3"><div class="kpi-card dashboard-kpi"><div class="kpi-label">Total Inventaris</div><div class="kpi-value" id="dashTotal">0</div><div class="small text-muted mt-1">Jumlah alat terdata</div></div></div>
+        <div class="col-6 col-lg-3"><div class="kpi-card dashboard-kpi"><div class="kpi-label">Kondisi Baik</div><div class="kpi-value text-success" id="dashBaik">0</div><div class="small text-muted mt-1" id="dashBaikPct">0% dari total</div></div></div>
+        <div class="col-6 col-lg-3"><div class="kpi-card dashboard-kpi"><div class="kpi-label">Perlu Perhatian</div><div class="kpi-value text-warning" id="dashPerhatian">0</div><div class="small text-muted mt-1">Kurang baik / rusak</div></div></div>
+        <div class="col-6 col-lg-3"><div class="kpi-card dashboard-kpi"><div class="kpi-label">Sudah Expired</div><div class="kpi-value text-danger" id="dashExpired">0</div><div class="small text-muted mt-1" id="dashExpiredPct">0% dari total</div></div></div>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-lg-6"><div class="dashboard-panel"><h3 class="dashboard-panel-title">Komposisi Kondisi Alat</h3><div id="dashChartKondisi"><div class="text-muted small">Belum ada data.</div></div></div></div>
+        <div class="col-lg-6"><div class="dashboard-panel"><h3 class="dashboard-panel-title">Status Masa Berlaku</h3><div id="dashChartExpired"><div class="text-muted small">Belum ada data.</div></div></div></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-7"><div class="dashboard-panel"><h3 class="dashboard-panel-title">Distribusi Inventaris per Unit</h3><div id="dashChartUnit"><div class="text-muted small">Belum ada data.</div></div></div></div>
+        <div class="col-lg-5"><div class="dashboard-panel"><h3 class="dashboard-panel-title">Ringkasan Kelengkapan Data</h3><div id="dashKelengkapan"></div><div class="mt-3 pt-2 border-top"><h3 class="dashboard-panel-title mb-2">Perlu Tindak Lanjut</h3><div id="dashAlertList"></div></div></div></div>
+      </div>
+      <div class="dashboard-panel mt-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div><h3 class="dashboard-panel-title mb-1">Notifikasi Expired Otomatis</h3><p class="small text-muted mb-0" id="statusNotifikasiExpired">Memeriksa konfigurasi notifikasi...</p></div>
+          <button type="button" class="btn btn-sm btn-outline-accent" onclick="muatStatusNotifikasiExpired()">Periksa Status</button>
+        </div>
+        <div class="small mt-2">Peringatan email dijadwalkan pada 180, 90, 30, dan 7 hari sebelum expired, serta saat expired. Admin perlu mengisi penerima dan memasang trigger harian melalui Apps Script.</div>
+      </div>
+    </section>
+
+    <section id="kontenTabRiwayat" class="main-card" style="display: none;">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div><h2 class="section-title mb-1">Riwayat Pemeriksaan &amp; Pemeliharaan</h2><p class="section-desc">Catat pemeriksaan, pemeliharaan, temuan, tindakan, dan bukti foto setiap alat</p></div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-sm btn-success" onclick="jalankanExportK3('riwayat','xlsx',this)">Export Excel</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="jalankanExportK3('riwayat','pdf',this)">Export PDF</button>
+          <button type="button" class="btn btn-sm btn-outline-accent" onclick="muatRiwayatPemeriksaan()">Refresh Riwayat</button>
+        </div>
+      </div>
+      <div class="dashboard-panel mb-4">
+        <h3 class="dashboard-panel-title">Input Pemeriksaan / Pemeliharaan</h3>
+        <form id="formRiwayatPemeriksaan">
+          <div class="row g-3">
+            <div class="col-md-8"><label class="form-label" for="riwPilihAlat">Pilih Alat *</label><select class="form-select" id="riwPilihAlat" required><option value="">Memuat daftar alat...</option></select></div>
+            <div class="col-md-4"><label class="form-label" for="riwTanggal">Tanggal Pemeriksaan *</label><input type="date" class="form-control" id="riwTanggal" required></div>
+            <div class="col-md-4"><label class="form-label" for="riwJenis">Jenis Kegiatan *</label><select class="form-select" id="riwJenis" required><option value="">Pilih kegiatan</option><option>Inspeksi Rutin</option><option>Pemeriksaan Kondisi</option><option>Pemeliharaan Preventif</option><option>Perbaikan / Corrective Maintenance</option><option>Pengujian</option><option>Kalibrasi</option><option>Lainnya</option></select></div>
+            <div class="col-md-4"><label class="form-label" for="riwKondisi">Kondisi Hasil *</label><select class="form-select" id="riwKondisi" required><option value="">Pilih kondisi</option><option>Baik</option><option>Baik dengan catatan</option><option>Perlu perbaikan</option><option>Rusak / Tidak layak</option><option>Dalam pemeliharaan</option></select></div>
+            <div class="col-md-4"><label class="form-label" for="riwFoto">Foto Bukti</label><input type="file" class="form-control" id="riwFoto" accept="image/*"><div class="form-text">Opsional. Gunakan foto kondisi aktual alat.</div></div>
+            <div class="col-12"><label class="form-label" for="riwTemuan">Temuan / Hasil Pemeriksaan</label><textarea class="form-control" id="riwTemuan" rows="2" placeholder="Tuliskan hasil pemeriksaan atau temuan..."></textarea></div>
+            <div class="col-12"><label class="form-label" for="riwTindakan">Tindakan / Rekomendasi</label><textarea class="form-control" id="riwTindakan" rows="2" placeholder="Tuliskan tindakan perbaikan atau rekomendasi..."></textarea></div>
+          </div>
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3"><div id="riwNotif" class="small"></div><button type="submit" id="btnSimpanRiwayat" class="btn btn-accent">Simpan Riwayat</button></div>
+        </form>
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"><h3 class="dashboard-panel-title mb-0">Daftar Riwayat Pemeriksaan</h3><input type="search" id="riwCari" class="form-control" style="max-width:320px" placeholder="Cari nama alat, serial, petugas..." oninput="renderTabelRiwayat()"></div>
+      <div class="table-responsive"><table class="table table-hover table-custom align-middle"><thead><tr><th>Tanggal</th><th>Nama Alat</th><th>Serial Number</th><th>Unit</th><th>Kegiatan</th><th>Kondisi</th><th>Petugas</th><th>Temuan / Tindakan</th><th>Foto</th></tr></thead><tbody id="wadahRiwayat"><tr><td colspan="9" class="text-center text-muted py-4">Memuat riwayat...</td></tr></tbody></table></div>
+    </section>
+
+    <section id="kontenTabDaftar" class="main-card" style="display: none;">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h2 class="section-title mb-1">Daftar Seluruh Alat Kerja K3</h2>
+          <p class="section-desc" id="infoJumlahAlat">Memuat data dari Sheet1...</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-sm btn-success" onclick="jalankanExportK3('inventaris','xlsx',this)">Export Excel</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="jalankanExportK3('inventaris','pdf',this)">Export PDF</button>
+          <button type="button" class="btn btn-sm btn-outline-accent" onclick="muatDaftarSeluruhAlat(true)">Refresh Data</button>
+        </div>
+      </div>
+
+      <div class="row g-2 mb-3">
+        <div class="col-md-4">
+          <select id="filterUnitAlat" class="form-select" onchange="renderDaftarAlatTersaring()">
+            <option value="">Semua Unit (Sesuai Hak Akses)</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <input type="search" id="cariDaftarAlat" class="form-control" placeholder="Cari pusat, unit induk, nama barang, merk, SN..." oninput="renderDaftarAlatTersaring()">
+        </div>
+        <div class="col-md-4">
+          <select id="sortExpiredAlat" class="form-select" onchange="renderDaftarAlatTersaring()">
+            <option value="default">Urutkan: Default (Sheet1)</option>
+            <option value="exp_asc">Masa Expired: Terdekat / Paling Awal</option>
+            <option value="exp_desc">Masa Expired: Terlama / Terjauh</option>
+            <option value="exp_sudah">Filter: Sudah Expired</option>
+            <option value="exp_segera">Filter: Segera Expired (≤ 1 Tahun)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover table-custom align-middle mb-0">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Unit / GI</th>
+              <th>Nama Barang</th>
+              <th>Merk / Tipe</th>
+              <th>Serial Number</th>
+              <th>Kondisi</th>
+              <th>Keterangan</th>
+              <th>Foto</th>
+            </tr>
+          </thead>
+          <tbody id="wadahDaftarAlat">
+            <tr><td colspan="8" class="text-center text-muted small py-4">Memuat daftar seluruh alat...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="kontenTabAnalisa" class="main-card" style="display: none;">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+          <h2 class="section-title mb-1">Analisa Data Inventaris K3</h2>
+          <p class="section-desc" id="infoStatusAnalisa">Ringkasan kondisi, status expired, sebaran nama barang, dan merk</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-accent" onclick="muatDaftarSeluruhAlat(true)">Refresh Analisa</button>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-label">Total Alat</div><div class="kpi-value" id="kpiTotalAlat">0</div><div class="small text-muted mt-1" id="kpiInfoFoto">0 berfoto</div></div></div>
+        <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-label">Kondisi Baik</div><div class="kpi-value text-success" id="kpiKondisiBaik">0</div><div class="small text-muted mt-1" id="kpiPersenBaik">0% dari total</div></div></div>
+        <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-label">Kurang Baik</div><div class="kpi-value text-warning" id="kpiKondisiKurang">0</div><div class="small text-muted mt-1">Perlu perbaikan</div></div></div>
+        <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-label">Rusak / Tidak Layak</div><div class="kpi-value text-danger" id="kpiKondisiRusak">0</div><div class="small text-muted mt-1" id="kpiKondisiLain">0 belum diisi</div></div></div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-label">Sudah Expired</div><div class="kpi-value text-danger" id="kpiExpSudah">0</div><div class="small text-muted mt-1">Lewat masa berlaku</div></div></div>
+        <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-label">Segera Expired</div><div class="kpi-value text-warning" id="kpiExpSegera">0</div><div class="small text-muted mt-1">Dalam 1 tahun ke depan</div></div></div>
+        <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-label">Masih Berlaku</div><div class="kpi-value text-success" id="kpiExpAman">0</div><div class="small text-muted mt-1">Lebih dari 1 tahun</div></div></div>
+        <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-label">EXP Belum Diisi / Teks</div><div class="kpi-value text-secondary" id="kpiExpKosong">0</div><div class="small text-muted mt-1">Tanpa tanggal valid</div></div></div>
+      </div>
+
+      <div class="section-block">
+        <h3 class="section-title mb-3">Rincian Alat Expired &amp; Segera Expired (≤ 1 Tahun)</h3>
+        <div class="table-responsive">
+          <table class="table table-hover table-custom align-middle mb-0">
+            <thead><tr><th>No</th><th>Nama Barang</th><th>Merk / Tipe</th><th>EXP</th><th>Status Expired</th></tr></thead>
+            <tbody id="wadahAnalisaExpired"><tr><td colspan="5" class="text-center text-muted small py-3">Memuat analisa expired...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3 class="section-title mb-3">Rekap per Nama Barang</h3>
+        <div class="table-responsive">
+          <table class="table table-hover table-custom align-middle mb-0">
+            <thead><tr><th>Nama Barang</th><th>Jumlah</th><th>Proporsi</th><th>Baik</th><th>Kurang / Rusak</th></tr></thead>
+            <tbody id="wadahAnalisaBarang"><tr><td colspan="5" class="text-center text-muted small py-3">Memuat analisa...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="section-title mb-3">Rekap per Merk</h3>
+        <div class="table-responsive">
+          <table class="table table-hover table-custom align-middle mb-0">
+            <thead><tr><th>Merk</th><th>Jumlah Unit</th><th>Proporsi</th></tr></thead>
+            <tbody id="wadahAnalisaMerk"><tr><td colspan="3" class="text-center text-muted small py-3">Memuat analisa...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontenTabMasterUser" class="main-card" style="display: none;">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h2 class="section-title mb-1">Master User (CRUD)</h2>
+          <p class="section-desc" id="infoMasterUser">Kelola data user NIP, nama, pusat, dan unit pada sheet MasterUser</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-accent" onclick="muatDaftarMasterUser()">Refresh User</button>
+      </div>
+
+      <form id="formCrudMasterUser" class="master-panel mt-0 mb-4" onsubmit="simpanCrudMasterUser(event)">
+        <input type="hidden" id="editRowMasterUser" value="">
+        <h6 id="judulFormMasterUser" class="mb-3 fw-bold">Tambah User Baru</h6>
+        <div class="row g-2 mb-3">
+          <div class="col-md-3"><label for="muNip" class="form-label mb-1">NIP (User &amp; Password) *</label><input type="text" id="muNip" class="form-control form-control-sm" placeholder="Contoh: 9112020P3Y" required></div>
+          <div class="col-md-3"><label for="muNama" class="form-label mb-1">Nama *</label><input type="text" id="muNama" class="form-control form-control-sm" placeholder="Nama lengkap" required></div>
+          <div class="col-md-2"><label for="muPusat" class="form-label mb-1">Pusat</label><input type="text" id="muPusat" class="form-control form-control-sm" value="PLN Pusat" placeholder="PLN Pusat"></div>
+          <div class="col-md-2"><label for="muUnitInduk" class="form-label mb-1">Unit Induk</label><input type="text" id="muUnitInduk" class="form-control form-control-sm" placeholder="UIT JBM"></div>
+          <div class="col-md-2"><label for="muUnitPelaksana" class="form-label mb-1">Unit Pelaksana</label><input type="text" id="muUnitPelaksana" class="form-control form-control-sm" placeholder="UPT Madiun"></div>
+          <div class="col-md-3 mt-2"><label for="muUnitLayanan" class="form-label mb-1">Unit Layanan</label><input type="text" id="muUnitLayanan" class="form-control form-control-sm" placeholder="ULTG Madiun"></div>
+          <div class="col-md-3 mt-2"><label for="muGarduInduk" class="form-label mb-1">Gardu Induk</label><input type="text" id="muGarduInduk" class="form-control form-control-sm" value="-" placeholder="-"></div>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="submit" id="btnSimpanMasterUser" class="btn btn-sm btn-accent">Simpan User</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetFormMasterUser()">Batal / Reset</button>
+        </div>
+        <div id="notifCrudMasterUser" class="small mt-2 fw-medium"></div>
+      </form>
+
+      <div class="table-responsive">
+        <table class="table table-hover table-custom align-middle mb-0">
+          <thead>
+            <tr><th>No</th><th>NIP</th><th>Nama</th><th>Pusat</th><th>Unit Induk</th><th>Unit Pelaksana</th><th>Unit Layanan</th><th>Gardu Induk</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="wadahDaftarMasterUser">
+            <tr><td colspan="9" class="text-center text-muted small py-4">Memuat data MasterUser...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =====================================================================
+    // GANTI DENGAN URL WEB APP (/exec) GOOGLE APPS SCRIPT MILIK KAMU
+    // =====================================================================
+    const WEB_APP_URL = 'PASTE_URL_WEB_APP_DISINI';
+
+    // Bridge otomatis agar google.script.run berjalan mulus di GitHub Pages
+    (function initGasBridge() {
+      function createRunner(successFn, failureFn) {
+        return new Proxy({}, {
+          get(_, prop) {
+            if (prop === 'withSuccessHandler') {
+              return (fn) => createRunner(fn, failureFn);
+            }
+            if (prop === 'withFailureHandler') {
+              return (fn) => createRunner(successFn, fn);
+            }
+            return (...args) => {
+              fetch(WEB_APP_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: String(prop), args: args })
+              })
+                .then(res => res.json())
+                .then(data => { if (successFn) successFn(data); })
+                .catch(err => { if (failureFn) failureFn(err); });
+            };
+          }
+        });
       }
-    } catch (err) {
-      alert('Terjadi kesalahan jaringan: ' + err.message);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Simpan & Upload';
-    }
-  });
+      window.google = window.google || {};
+      window.google.script = window.google.script || {};
+      Object.defineProperty(window.google.script, 'run', {
+        get: () => createRunner(null, null)
+      });
+    })();
 
-  // 4. Tarik data dari Sheets untuk ditampilkan di tabel bawah
-  async function loadData() {
-    const tbody = document.getElementById('dataList');
-    try {
-      const res = await fetch(WEB_APP_URL);
-      const json = await res.json();
-      if (json.status === 'success') {
-        if (json.data.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="4">Belum ada data.</td></tr>';
+    // Helper kompres foto otomatis di browser sebelum dikirim ke Drive
+    function kompresGambarKeBase64_(file, maxWidth = 1000, quality = 0.75) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const scale = maxWidth / img.width;
+            canvas.width = img.width > maxWidth ? maxWidth : img.width;
+            canvas.height = img.width > maxWidth ? img.height * scale : img.height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => reject(new Error('Format gambar tidak valid.'));
+          img.src = evt.target.result;
+        };
+        reader.onerror = () => reject(new Error('Gagal membaca file foto.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const SESI_LOGIN_STORAGE_KEY = 'k3_babat_user_session_v1';
+    let daftarMasterBarang = [];
+    let daftarSeluruhAlat = [];
+    let daftarRiwayatPemeriksaan = [];
+    let daftarMasterUser = [];
+    let userLoginAktif = null;
+    let sedangDuplikatLangsung = false;
+    let kondisiDisetOtomatisExpired = false;
+
+    document.addEventListener('DOMContentLoaded', function () {
+      setDefaultKondisiBaik();
+      document.getElementById('formAlatK3').addEventListener('submit', tanganiSubmitForm);
+      document.getElementById('formRiwayatPemeriksaan').addEventListener('submit', tanganiSubmitRiwayat);
+      pulihkanSesiLoginSaatReload();
+    });
+
+    function simpanSesiUserKeStorage_(user) {
+      try { if (user && (user.nip || user.nama)) localStorage.setItem(SESI_LOGIN_STORAGE_KEY, JSON.stringify(user)); } catch (e) {}
+    }
+
+    function ambilSesiUserDariStorage_() {
+      try {
+        const raw = localStorage.getItem(SESI_LOGIN_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && (parsed.nip || parsed.nama) ? parsed : null;
+      } catch (e) { return null; }
+    }
+
+    function hapusSesiUserDariStorage_() {
+      try { localStorage.removeItem(SESI_LOGIN_STORAGE_KEY); } catch (e) {}
+    }
+
+    function aktifkanTampilanSetelahLogin(user) {
+      userLoginAktif = user;
+      terapkanUnitUserLogin();
+      perbaruiHakAksesTabMasterUser();
+      pindahTab('input');
+
+      document.getElementById('halamanLogin').style.display = 'none';
+      document.getElementById('aplikasiUtama').style.display = 'block';
+
+      document.getElementById('infoUserLogin').textContent = `${userLoginAktif.nama || '-'} (${userLoginAktif.nip || '-'})`;
+      document.getElementById('infoUnitUserLogin').textContent =
+        [userLoginAktif.pusat, userLoginAktif.unitInduk, userLoginAktif.unitPelaksana, userLoginAktif.unitLayanan, userLoginAktif.garduInduk]
+          .filter(v => v && v !== '-')
+          .join(' • ');
+
+      muatDaftarBarang();
+      muatDaftarSeluruhAlat(false);
+      if (isUserPusatLogin() || isUserUitLogin()) muatDaftarMasterUser();
+    }
+
+    function pulihkanSesiLoginSaatReload() {
+      const sesiTersimpan = ambilSesiUserDariStorage_();
+      if (sesiTersimpan) aktifkanTampilanSetelahLogin(sesiTersimpan);
+    }
+
+    function isUrlFotoBukanKondisi_(val) {
+      const s = String(val || '').trim().toLowerCase();
+      return s.startsWith('http://') || s.startsWith('https://') || s.includes('drive.google.com');
+    }
+
+    function isNilaiKondisiBukanUnit_(val) {
+      const s = String(val || '').trim().toLowerCase();
+      if (!s || isUrlFotoBukanKondisi_(s)) return false;
+      return ['baik', 'expired', 'kurang baik', 'kurang baik / perlu perbaikan', 'rusak', 'rusak / tidak layak'].includes(s);
+    }
+
+    function normUnit_(val) {
+      const s = String(val || '').trim().replace(/\s+/g, ' ');
+      return (!s || s === '-' || isNilaiKondisiBukanUnit_(s) || isUrlFotoBukanKondisi_(s)) ? '' : s.toLowerCase();
+    }
+
+    function getLevelUnitUser_() {
+      if (!userLoginAktif) return 0;
+      const uPusat = normUnit_(userLoginAktif.pusat);
+      const uInduk = normUnit_(userLoginAktif.unitInduk);
+      const uPelaksana = normUnit_(userLoginAktif.unitPelaksana);
+      const uLayanan = normUnit_(userLoginAktif.unitLayanan);
+      const uGardu = normUnit_(userLoginAktif.garduInduk);
+
+      if (uGardu) return 4;
+      if (uLayanan) return 3;
+      if (uPelaksana) return 2;
+      if (uInduk && uInduk !== 'pln pusat' && uInduk !== 'pusat') return 1;
+      if (uPusat || uInduk === 'pln pusat' || uInduk === 'pusat') return 0;
+      return 0;
+    }
+
+    function isUserPusatLogin() { return getLevelUnitUser_() === 0; }
+    function isUserUitLogin() { return getLevelUnitUser_() <= 1; }
+
+    function perbaruiHakAksesTabMasterUser() {
+      const btnMasterUser = document.getElementById('tabBtnMasterUser');
+      const kontenMasterUser = document.getElementById('kontenTabMasterUser');
+      const bolehAkses = isUserPusatLogin() || isUserUitLogin();
+
+      if (btnMasterUser) btnMasterUser.style.display = bolehAkses ? 'inline-flex' : 'none';
+      if (!bolehAkses) {
+        daftarMasterUser = [];
+        document.getElementById('badgeTotalUserTab').textContent = '0';
+        if (kontenMasterUser && kontenMasterUser.style.display !== 'none') pindahTab('input');
+      }
+    }
+
+    function tanganiLoginNip(e) {
+      e.preventDefault();
+      const nip = (document.getElementById('loginNip').value || '').trim();
+      const password = (document.getElementById('loginPassword').value || '').trim();
+      const btn = document.getElementById('btnLoginSubmit');
+      const notif = document.getElementById('notifLogin');
+
+      notif.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+
+      google.script.run
+        .withSuccessHandler(function (res) {
+          btn.disabled = false;
+          btn.textContent = 'Login';
+          if (!res || res.status !== 'success' || !res.user) {
+            notif.textContent = (res && res.message) || 'Login gagal.';
+            return;
+          }
+          simpanSesiUserKeStorage_(res.user);
+          aktifkanTampilanSetelahLogin(res.user);
+        })
+        .withFailureHandler(function (err) {
+          btn.disabled = false;
+          btn.textContent = 'Login';
+          notif.textContent = 'Error: ' + err.message;
+        })
+        .loginDenganNip(nip, password);
+    }
+
+    function logoutUser() {
+      hapusSesiUserDariStorage_();
+      userLoginAktif = null;
+      daftarMasterUser = [];
+      perbaruiHakAksesTabMasterUser();
+      document.getElementById('formLoginNip').reset();
+      document.getElementById('notifLogin').textContent = '';
+      document.getElementById('aplikasiUtama').style.display = 'none';
+      document.getElementById('halamanLogin').style.display = 'block';
+    }
+
+    function terapkanUnitUserLogin() {
+      if (!userLoginAktif) return;
+      document.getElementById('pusat').value = userLoginAktif.pusat || 'PLN Pusat';
+      document.getElementById('unitInduk').value = userLoginAktif.unitInduk || '';
+      document.getElementById('unitPelaksana').value = userLoginAktif.unitPelaksana || '';
+      document.getElementById('unitLayanan').value = userLoginAktif.unitLayanan || '';
+      document.getElementById('garduInduk').value = userLoginAktif.garduInduk || '-';
+      perbaruiInfoUnitPemilik();
+    }
+
+    function filterAlatSesuaiHakUnitUser(listAlat) {
+      if (!userLoginAktif) return listAlat.slice();
+      const levelUser = getLevelUnitUser_();
+      if (levelUser === 0) return listAlat.slice();
+
+      const uPusat = normUnit_(userLoginAktif.pusat);
+      const uInduk = normUnit_(userLoginAktif.unitInduk);
+      const uPelaksana = normUnit_(userLoginAktif.unitPelaksana);
+      const uLayanan = normUnit_(userLoginAktif.unitLayanan);
+      const uGardu = normUnit_(userLoginAktif.garduInduk);
+
+      return listAlat.filter(item => {
+        const iPusat = normUnit_(item.pusat);
+        const iInduk = normUnit_(item.unitInduk);
+        const iPelaksana = normUnit_(item.unitPelaksana);
+        const iLayanan = normUnit_(item.unitLayanan);
+        const iGardu = normUnit_(item.garduInduk);
+
+        if (uInduk && iInduk !== uInduk) return false;
+        if (uPelaksana && iPelaksana !== uPelaksana) return false;
+        if (uLayanan && iLayanan !== uLayanan) return false;
+        if (uGardu && iGardu !== uGardu) return false;
+
+        if (levelUser >= 1 && !iInduk) return false;
+        if (levelUser >= 2 && !iPelaksana) return false;
+        if (levelUser >= 3 && !iLayanan) return false;
+        if (levelUser >= 4 && !iGardu) return false;
+        if (uPusat && iPusat && iPusat !== uPusat && levelUser === 1) return false;
+        return true;
+      });
+    }
+
+    function perbaruiOpsiFilterUnit(alatBerhak) {
+      const selectUnit = document.getElementById('filterUnitAlat');
+      if (!selectUnit) return;
+      const pilihanSebelumnya = selectUnit.value;
+      const daftarUnitUnik = [];
+      const sudahAda = new Set();
+
+      if (isUserPusatLogin()) {
+        const labelPusat = (userLoginAktif && userLoginAktif.pusat) ? String(userLoginAktif.pusat).trim() : 'PLN Pusat';
+        if (labelPusat && !isNilaiKondisiBukanUnit_(labelPusat) && !isUrlFotoBukanKondisi_(labelPusat)) {
+          sudahAda.add(labelPusat.toLowerCase());
+          daftarUnitUnik.push(labelPusat);
+        }
+      }
+
+      alatBerhak.forEach(item => {
+        const kandidat = [item.unitPemilik, item.garduInduk, item.unitLayanan, item.unitPelaksana, item.unitInduk, item.pusat];
+        const unitLabel = kandidat.map(v => String(v || '').trim()).find(v => v && v !== '-' && !isNilaiKondisiBukanUnit_(v) && !isUrlFotoBukanKondisi_(v)) || '';
+        if (unitLabel && !sudahAda.has(unitLabel.toLowerCase())) {
+          sudahAda.add(unitLabel.toLowerCase());
+          daftarUnitUnik.push(unitLabel);
+        }
+      });
+
+      selectUnit.innerHTML = '<option value="">Semua Unit (Sesuai Hak Akses)</option>';
+      daftarUnitUnik.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u;
+        opt.textContent = u;
+        if (pilihanSebelumnya && pilihanSebelumnya.toLowerCase() === u.toLowerCase()) opt.selected = true;
+        selectUnit.appendChild(opt);
+      });
+    }
+
+    function muatDaftarMasterUser() {
+      if (!isUserPusatLogin() && !isUserUitLogin()) { perbaruiHakAksesTabMasterUser(); return; }
+      const wadah = document.getElementById('wadahDaftarMasterUser');
+      wadah.innerHTML = '<tr><td colspan="9" class="text-center text-muted small py-4">Memuat data MasterUser...</td></tr>';
+
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (!res || res.status !== 'success') {
+            wadah.innerHTML = `<tr><td colspan="9" class="text-center text-danger small py-4">${escapeHtml((res && res.message) || 'Gagal memuat MasterUser.')}</td></tr>`;
+            return;
+          }
+          daftarMasterUser = res.data || [];
+          document.getElementById('badgeTotalUserTab').textContent = daftarMasterUser.length;
+          renderTabelMasterUser();
+        })
+        .withFailureHandler(function (err) {
+          wadah.innerHTML = `<tr><td colspan="9" class="text-center text-danger small py-4">Error: ${escapeHtml(err.message)}</td></tr>`;
+        })
+        .getDaftarMasterUser();
+    }
+
+    function renderTabelMasterUser() {
+      const wadah = document.getElementById('wadahDaftarMasterUser');
+      if (!daftarMasterUser.length) {
+        wadah.innerHTML = '<tr><td colspan="9" class="text-center text-muted small py-4">Belum ada data di MasterUser.</td></tr>';
+        return;
+      }
+      wadah.innerHTML = daftarMasterUser.map((u, idx) => `
+        <tr>
+          <td><span class="badge bg-secondary-subtle text-dark">${escapeHtml(String(u.no || idx + 1))}</span></td>
+          <td class="fw-semibold">${escapeHtml(u.nip)}</td>
+          <td>${escapeHtml(u.nama)}</td>
+          <td>${escapeHtml(u.pusat || '-')}</td>
+          <td>${escapeHtml(u.unitInduk || '-')}</td>
+          <td>${escapeHtml(u.unitPelaksana || '-')}</td>
+          <td>${escapeHtml(u.unitLayanan || '-')}</td>
+          <td>${escapeHtml(u.garduInduk || '-')}</td>
+          <td>
+            <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="mulaiEditMasterUser(${idx})">Edit</button>
+            <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="konfirmasiHapusMasterUser(${u.rowNumber}, '${escapeHtml(u.nip)}')">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function mulaiEditMasterUser(index) {
+      const u = daftarMasterUser[index];
+      if (!u) return;
+      document.getElementById('editRowMasterUser').value = u.rowNumber;
+      document.getElementById('judulFormMasterUser').textContent = `Edit User (NIP: ${u.nip})`;
+      document.getElementById('muNip').value = u.nip;
+      document.getElementById('muNama').value = u.nama;
+      document.getElementById('muPusat').value = u.pusat || 'PLN Pusat';
+      document.getElementById('muUnitInduk').value = u.unitInduk;
+      document.getElementById('muUnitPelaksana').value = u.unitPelaksana;
+      document.getElementById('muUnitLayanan').value = u.unitLayanan;
+      document.getElementById('muGarduInduk').value = u.garduInduk || '-';
+      document.getElementById('btnSimpanMasterUser').textContent = 'Update User';
+      document.getElementById('notifCrudMasterUser').textContent = '';
+    }
+
+    function resetFormMasterUser() {
+      document.getElementById('editRowMasterUser').value = '';
+      document.getElementById('judulFormMasterUser').textContent = 'Tambah User Baru';
+      document.getElementById('formCrudMasterUser').reset();
+      document.getElementById('muPusat').value = 'PLN Pusat';
+      document.getElementById('muGarduInduk').value = '-';
+      document.getElementById('btnSimpanMasterUser').textContent = 'Simpan User';
+      document.getElementById('notifCrudMasterUser').textContent = '';
+    }
+
+    function simpanCrudMasterUser(e) {
+      e.preventDefault();
+      if (!isUserPusatLogin() && !isUserUitLogin()) return;
+      const rowEdit = Number(document.getElementById('editRowMasterUser').value || 0);
+      const btn = document.getElementById('btnSimpanMasterUser');
+      const notif = document.getElementById('notifCrudMasterUser');
+
+      const payload = {
+        nip: (document.getElementById('muNip').value || '').trim(),
+        nama: (document.getElementById('muNama').value || '').trim(),
+        pusat: (document.getElementById('muPusat').value || 'PLN Pusat').trim() || 'PLN Pusat',
+        unitInduk: (document.getElementById('muUnitInduk').value || '').trim(),
+        unitPelaksana: (document.getElementById('muUnitPelaksana').value || '').trim(),
+        unitLayanan: (document.getElementById('muUnitLayanan').value || '').trim(),
+        garduInduk: (document.getElementById('muGarduInduk').value || '-').trim() || '-'
+      };
+
+      btn.disabled = true;
+      notif.textContent = '';
+
+      const handlerSukses = function (res) {
+        btn.disabled = false;
+        if (!res || res.status !== 'success') {
+          notif.className = 'small mt-2 fw-medium text-danger';
+          notif.textContent = (res && res.message) || 'Gagal menyimpan user.';
           return;
         }
-        // Urutkan berdasarkan tanggal expired terdekat
-        const sorted = json.data.sort((a, b) => new Date(a.tglExpired) - new Date(b.tglExpired));
-        tbody.innerHTML = sorted.map(item => `
-          <tr>
-            <td><strong>${item.namaPeralatan}</strong><br><small>${item.kode}</small></td>
-            <td>${String(item.tglExpired).split('T')[0]}</td>
-            <td style="color:${item.status === 'Expired' ? '#dc2626' : '#16a34a'};font-weight:bold">${item.status}</td>
-            <td>${item.fotoUrl !== '-' ? `<a href="${item.fotoUrl}" target="_blank">Lihat</a>` : '-'}</td>
-          </tr>
-        `).join('');
-      }
-    } catch (err) {
-      tbody.innerHTML = '<tr><td colspan="4">Gagal memuat data.</td></tr>';
-    }
-  }
+        notif.className = 'small mt-2 fw-medium text-success';
+        notif.textContent = res.message;
+        resetFormMasterUser();
+        muatDaftarMasterUser();
+      };
 
-  loadData();
-</script>
+      const handlerGagal = function (err) {
+        btn.disabled = false;
+        notif.className = 'small mt-2 fw-medium text-danger';
+        notif.textContent = 'Error: ' + err.message;
+      };
+
+      if (rowEdit > 1) google.script.run.withSuccessHandler(handlerSukses).withFailureHandler(handlerGagal).updateMasterUser(rowEdit, payload);
+      else google.script.run.withSuccessHandler(handlerSukses).withFailureHandler(handlerGagal).tambahMasterUser(payload);
+    }
+
+    function konfirmasiHapusMasterUser(rowNumber, nip) {
+      if (!isUserPusatLogin() && !isUserUitLogin()) return;
+      if (!confirm(`Hapus user dengan NIP "${nip}"?`)) return;
+      const notif = document.getElementById('notifCrudMasterUser');
+
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (!res || res.status !== 'success') {
+            notif.className = 'small mt-2 fw-medium text-danger';
+            notif.textContent = (res && res.message) || 'Gagal menghapus user.';
+            return;
+          }
+          notif.className = 'small mt-2 fw-medium text-success';
+          notif.textContent = res.message;
+          muatDaftarMasterUser();
+        })
+        .withFailureHandler(function (err) {
+          notif.className = 'small mt-2 fw-medium text-danger';
+          notif.textContent = 'Error: ' + err.message;
+        })
+        .hapusMasterUser(rowNumber);
+    }
+
+    function dapatkanUnitAktifDariForm() {
+      const urutan = [
+        (document.getElementById('garduInduk') && document.getElementById('garduInduk').value) || '',
+        (document.getElementById('unitLayanan') && document.getElementById('unitLayanan').value) || '',
+        (document.getElementById('unitPelaksana') && document.getElementById('unitPelaksana').value) || '',
+        (document.getElementById('unitInduk') && document.getElementById('unitInduk').value) || '',
+        (document.getElementById('pusat') && document.getElementById('pusat').value) || ''
+      ];
+      for (let i = 0; i < urutan.length; i++) {
+        const v = String(urutan[i] || '').trim();
+        if (v && v !== '-' && !isNilaiKondisiBukanUnit_(v) && !isUrlFotoBukanKondisi_(v)) return v;
+      }
+      return 'PLN Pusat';
+    }
+
+    function perbaruiInfoUnitPemilik() {
+      const el = document.getElementById('infoUnitPemilik');
+      if (el) el.innerHTML = `Pemilik / posisi unit aktif: <strong>${escapeHtml(dapatkanUnitAktifDariForm())}</strong>`;
+    }
+
+    function setDefaultKondisiBaik() {
+      const kondisiEl = document.getElementById('kondisi');
+      if (kondisiEl) kondisiEl.value = 'Baik';
+      kondisiDisetOtomatisExpired = false;
+    }
+
+    function tandaiKondisiManual() {
+      const kondisiEl = document.getElementById('kondisi');
+      if (kondisiEl && kondisiEl.value !== 'Expired') kondisiDisetOtomatisExpired = false;
+    }
+
+    function cekExpiredOtomatisKondisi() {
+      const expInput = document.getElementById('exp');
+      const kondisiEl = document.getElementById('kondisi');
+      if (!expInput || !kondisiEl) return;
+
+      const rawExp = String(expInput.value || '').trim();
+      if (!rawExp) {
+        if (kondisiDisetOtomatisExpired) { kondisiEl.value = 'Baik'; kondisiDisetOtomatisExpired = false; }
+        return;
+      }
+
+      const tanggalTarget = parseTanggalExp(rawExp);
+      if (!tanggalTarget || isNaN(tanggalTarget.getTime())) {
+        if (kondisiDisetOtomatisExpired) { kondisiEl.value = 'Baik'; kondisiDisetOtomatisExpired = false; }
+        return;
+      }
+
+      const sekarang = new Date();
+      const hariIni = new Date(sekarang.getFullYear(), sekarang.getMonth(), sekarang.getDate());
+
+      if (tanggalTarget < hariIni) {
+        kondisiEl.value = 'Expired';
+        kondisiDisetOtomatisExpired = true;
+      } else if (kondisiDisetOtomatisExpired) {
+        kondisiEl.value = 'Baik';
+        kondisiDisetOtomatisExpired = false;
+      }
+    }
+
+    function cekDuplikasiNamaDanSerialLangsung() {
+      const namaVal = (document.getElementById('namaBarang').value || '').trim();
+      const serialVal = (document.getElementById('serialNumber').value || '').trim();
+      const serialInput = document.getElementById('serialNumber');
+      const notifEl = document.getElementById('notifDuplikasiLangsung');
+      const btnSubmit = document.getElementById('btnSubmitForm');
+
+      if (!namaVal || !serialVal) {
+        sedangDuplikatLangsung = false;
+        serialInput.classList.remove('is-invalid');
+        notifEl.style.display = 'none';
+        notifEl.textContent = '';
+        btnSubmit.disabled = false;
+        return false;
+      }
+
+      const dataSama = daftarSeluruhAlat.find(item =>
+        String(item.namaBarang || '').trim().toLowerCase() === namaVal.toLowerCase() &&
+        String(item.serialNumber || '').trim().toLowerCase() === serialVal.toLowerCase()
+      );
+
+      if (dataSama) {
+        sedangDuplikatLangsung = true;
+        serialInput.classList.add('is-invalid');
+        const infoNo = dataSama.no ? ` (No. ${dataSama.no})` : '';
+        notifEl.textContent = `Nama barang "${namaVal}" dengan Serial Number "${serialVal}" sudah terdaftar${infoNo}! Gunakan serial number atau nama barang yang berbeda.`;
+        notifEl.style.display = 'block';
+        btnSubmit.disabled = true;
+        return true;
+      }
+
+      sedangDuplikatLangsung = false;
+      serialInput.classList.remove('is-invalid');
+      notifEl.style.display = 'none';
+      notifEl.textContent = '';
+      btnSubmit.disabled = false;
+      return false;
+    }
+
+    function tampilkanLoadingInput(judul = 'Menyimpan Data Alat...', deskripsi = 'Mohon tunggu, sedang memproses data ke Spreadsheet & Google Drive.') {
+      document.getElementById('loadingTitleInput').textContent = judul;
+      document.getElementById('loadingDescInput').textContent = deskripsi;
+      document.getElementById('loadingScreenInput').classList.add('active');
+    }
+
+    function sembunyikanLoadingInput() {
+      document.getElementById('loadingScreenInput').classList.remove('active');
+    }
+
+    function pindahTab(namaTab) {
+      if (namaTab === 'master_user' && !isUserPusatLogin() && !isUserUitLogin()) namaTab = 'input';
+      const isDashboard = namaTab === 'dashboard';
+      const isRiwayat = namaTab === 'riwayat';
+      const isDaftar = namaTab === 'daftar';
+      const isAnalisa = namaTab === 'analisa';
+      const isMasterUser = namaTab === 'master_user';
+      const isInput = !isDashboard && !isRiwayat && !isDaftar && !isAnalisa && !isMasterUser;
+      ['Input','Dashboard','Riwayat','Daftar','Analisa','MasterUser'].forEach(k => {
+        const el = document.getElementById('tabBtn' + k);
+        if (el) el.classList.toggle('active', ({Input:isInput,Dashboard:isDashboard,Riwayat:isRiwayat,Daftar:isDaftar,Analisa:isAnalisa,MasterUser:isMasterUser})[k]);
+      });
+      const panels = {Input:isInput,Dashboard:isDashboard,Riwayat:isRiwayat,Daftar:isDaftar,Analisa:isAnalisa,MasterUser:isMasterUser};
+      Object.keys(panels).forEach(k => { const el=document.getElementById('kontenTab'+k); if(el) el.style.display=panels[k]?'block':'none'; });
+      if (isDashboard || isRiwayat || isDaftar || isAnalisa) {
+        muatDaftarSeluruhAlat(true);
+        if (isDashboard) muatStatusNotifikasiExpired();
+        if (isRiwayat) muatRiwayatPemeriksaan();
+      } else if (isMasterUser) muatDaftarMasterUser();
+    }
+
+    function jalankanExportK3(modul, format, tombol) {
+      if (!userLoginAktif || !userLoginAktif.nip) { alert('Sesi login tidak ditemukan. Silakan login kembali.'); return; }
+      const teksAwal = tombol ? tombol.textContent : '';
+      if (tombol) { tombol.disabled = true; tombol.textContent = 'Menyiapkan...'; }
+      const handler = res => {
+        if (tombol) { tombol.disabled = false; tombol.textContent = teksAwal; }
+        if (!res || res.status !== 'success' || !res.url) { alert((res && res.message) || 'Export gagal diproses.'); return; }
+        window.open(res.url, '_blank');
+      };
+      const gagal = err => {
+        if (tombol) { tombol.disabled = false; tombol.textContent = teksAwal; }
+        alert('Export gagal: ' + (err && err.message ? err.message : err));
+      };
+      const runner = google.script.run.withSuccessHandler(handler).withFailureHandler(gagal);
+      if (modul === 'inventaris') runner.exportInventarisK3(format, userLoginAktif.nip);
+      else if (modul === 'riwayat') runner.exportRiwayatK3(format, userLoginAktif.nip);
+      else gagal(new Error('Modul export tidak dikenal.'));
+    }
+
+    function muatStatusNotifikasiExpired() {
+      const el = document.getElementById('statusNotifikasiExpired');
+      if (!el) return;
+      el.textContent = 'Memeriksa konfigurasi notifikasi...';
+      google.script.run.withSuccessHandler(res => {
+        if (!res || res.status !== 'success') { el.textContent = 'Status notifikasi belum dapat dibaca.'; return; }
+        const penerima = res.jumlahPenerima > 0 ? res.jumlahPenerima + ' penerima email terdaftar' : 'email penerima belum diisi';
+        const trigger = res.triggerAktif ? 'Trigger harian sudah terpasang' : 'Trigger harian belum dipasang';
+        el.textContent = `Notifikasi ${res.aktif ? 'diaktifkan' : 'dinonaktifkan'} · ${penerima} · ${trigger}. Ambang: ${res.thresholds.join(', ')} hari dan saat expired.`;
+      }).withFailureHandler(err => { el.textContent = 'Gagal membaca status: ' + (err && err.message ? err.message : err); }).getStatusNotifikasiExpired();
+    }
+
+    function muatDaftarSeluruhAlat(tampilkanLoading = true) {
+      const wadah = document.getElementById('wadahDaftarAlat');
+      const info = document.getElementById('infoJumlahAlat');
+      const infoAnalisa = document.getElementById('infoStatusAnalisa');
+
+      if (tampilkanLoading) {
+        info.textContent = 'Memuat data dari Sheet1...';
+        infoAnalisa.textContent = 'Menghitung analisa data dari Sheet1...';
+        wadah.innerHTML = '<tr><td colspan="8" class="text-center text-muted small py-4">Mengambil daftar seluruh alat...</td></tr>';
+      }
+
+      const nipAktif = userLoginAktif ? userLoginAktif.nip : '';
+
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (!res || res.status !== 'success') {
+            info.textContent = 'Gagal memuat data';
+            infoAnalisa.textContent = 'Gagal memuat data analisa';
+            wadah.innerHTML = `<tr><td colspan="8" class="text-center text-danger small py-4">${escapeHtml((res && res.message) || 'Gagal memuat daftar alat.')}</td></tr>`;
+            return;
+          }
+
+          daftarSeluruhAlat = res.data || [];
+          const alatBerhak = filterAlatSesuaiHakUnitUser(daftarSeluruhAlat);
+          document.getElementById('badgeTotalAlatTab').textContent = alatBerhak.length;
+          perbaruiOpsiFilterUnit(alatBerhak);
+          perbaruiOpsiFilterDashboard(alatBerhak);
+          renderDaftarAlatTersaring();
+          renderAnalisaData();
+          renderDashboardMonitoring();
+          isiPilihanAlatRiwayat();
+          cekDuplikasiNamaDanSerialLangsung();
+        })
+        .withFailureHandler(function (err) {
+          info.textContent = 'Terjadi kesalahan';
+          infoAnalisa.textContent = 'Terjadi kesalahan memuat analisa';
+          wadah.innerHTML = `<tr><td colspan="8" class="text-center text-danger small py-4">Error: ${escapeHtml(err.message)}</td></tr>`;
+        })
+        .getDaftarSeluruhAlat(nipAktif);
+    }
+
+    function isiPilihanAlatRiwayat() {
+      const el = document.getElementById('riwPilihAlat');
+      if (!el) return;
+      const sebelumnya = el.value;
+      const alat = filterAlatSesuaiHakUnitUser(daftarSeluruhAlat);
+      el.innerHTML = '<option value="">-- Pilih alat yang diperiksa --</option>' + alat.map((a,i) => {
+        const label = [a.namaBarang, a.merk, a.serialNumber ? 'SN: '+a.serialNumber : '', a.unitPemilik].filter(Boolean).join(' | ');
+        return `<option value="${i}">${escapeHtml(label)}</option>`;
+      }).join('');
+      if (sebelumnya && Number(sebelumnya) < alat.length) el.value = sebelumnya;
+    }
+
+    function muatRiwayatPemeriksaan() {
+      const wadah = document.getElementById('wadahRiwayat');
+      if (!wadah) return;
+      wadah.innerHTML = '<tr><td colspan="9" class="text-center text-muted py-4">Memuat riwayat pemeriksaan...</td></tr>';
+      const nip = userLoginAktif ? userLoginAktif.nip : '';
+      google.script.run.withSuccessHandler(res => {
+        if (!res || res.status !== 'success') {
+          wadah.innerHTML = `<tr><td colspan="9" class="text-center text-danger py-4">${escapeHtml((res && res.message) || 'Gagal memuat riwayat.')}</td></tr>`;
+          return;
+        }
+        daftarRiwayatPemeriksaan = res.data || [];
+        renderTabelRiwayat();
+      }).withFailureHandler(err => {
+        wadah.innerHTML = `<tr><td colspan="9" class="text-center text-danger py-4">${escapeHtml(err.message)}</td></tr>`;
+      }).getRiwayatPemeriksaan(nip);
+    }
+
+    function renderTabelRiwayat() {
+      const wadah = document.getElementById('wadahRiwayat');
+      if (!wadah) return;
+      const q = String((document.getElementById('riwCari') || {}).value || '').toLowerCase().trim();
+      const rows = daftarRiwayatPemeriksaan.filter(r => [r.tanggal,r.namaBarang,r.serialNumber,r.unitPemilik,r.jenis,r.kondisi,r.petugas,r.temuan,r.tindakan].join(' ').toLowerCase().includes(q));
+      if (!rows.length) {
+        wadah.innerHTML = '<tr><td colspan="9" class="text-center text-muted py-4">Belum ada riwayat pemeriksaan yang sesuai.</td></tr>';
+        return;
+      }
+      wadah.innerHTML = rows.map(r => `<tr><td>${escapeHtml(r.tanggal || '-')}</td><td class="fw-semibold">${escapeHtml(r.namaBarang || '-')}</td><td>${escapeHtml(r.serialNumber || '-')}</td><td>${escapeHtml(r.unitPemilik || '-')}</td><td>${escapeHtml(r.jenis || '-')}</td><td>${escapeHtml(r.kondisi || '-')}</td><td>${escapeHtml(r.petugas || '-')}</td><td><div>${escapeHtml(r.temuan || '-')}</div><div class="small text-muted">${escapeHtml(r.tindakan || '')}</div></td><td>${r.fotoUrl ? `<a href="${escapeHtml(r.fotoUrl)}" target="_blank" rel="noopener">Lihat Foto</a>` : '-'}</td></tr>`).join('');
+    }
+
+    async function tanganiSubmitRiwayat(e) {
+      e.preventDefault();
+      const notif = document.getElementById('riwNotif');
+      const btn = document.getElementById('btnSimpanRiwayat');
+      const pilihan = document.getElementById('riwPilihAlat');
+      const alat = filterAlatSesuaiHakUnitUser(daftarSeluruhAlat)[Number(pilihan.value)];
+      if (!alat) { notif.className='small text-danger'; notif.textContent='Pilih alat terlebih dahulu.'; return; }
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      try {
+        let fotoBase64 = '', fotoName = '';
+        const file = document.getElementById('riwFoto').files[0];
+        if (file) {
+          fotoBase64 = await kompresGambarKeBase64_(file);
+          fotoName = file.name.replace(/\.[^.]+$/, '.jpg');
+        }
+        const payload = {
+          no:alat.no, namaBarang:alat.namaBarang, serialNumber:alat.serialNumber, unitPemilik:alat.unitPemilik,
+          tanggal:document.getElementById('riwTanggal').value, jenis:document.getElementById('riwJenis').value, kondisi:document.getElementById('riwKondisi').value,
+          temuan:document.getElementById('riwTemuan').value, tindakan:document.getElementById('riwTindakan').value,
+          petugas:userLoginAktif ? userLoginAktif.nama : '', nipPetugas:userLoginAktif ? userLoginAktif.nip : '', fotoBase64:fotoBase64, fotoName:fotoName
+        };
+        google.script.run.withSuccessHandler(res => {
+          btn.disabled=false; btn.textContent='Simpan Riwayat';
+          if (!res || res.status !== 'success') { notif.className='small text-danger'; notif.textContent=(res && res.message)||'Gagal menyimpan riwayat.'; return; }
+          notif.className='small text-success'; notif.textContent=res.message;
+          document.getElementById('formRiwayatPemeriksaan').reset();
+          isiPilihanAlatRiwayat(); muatRiwayatPemeriksaan();
+        }).withFailureHandler(err => { btn.disabled=false; btn.textContent='Simpan Riwayat'; notif.className='small text-danger'; notif.textContent='Error: '+err.message; }).simpanRiwayatPemeriksaan(payload);
+      } catch (err) { btn.disabled=false; btn.textContent='Simpan Riwayat'; notif.className='small text-danger'; notif.textContent=err.message; }
+    }
+
+    function buatTanggalValid(tahun, bulan, hari) {
+      const y = Number(tahun), m = Number(bulan), d = Number(hari);
+      if (!Number.isInteger(y) || !Number.isInteger(m) || !Number.isInteger(d)) return null;
+      if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+      const dt = new Date(y, m - 1, d);
+      if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+      return dt;
+    }
+
+    function parseTanggalExp(expStr) {
+      const raw = String(expStr || '').trim();
+      if (!raw) return null;
+      const isoMatch = raw.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+      if (isoMatch) return buatTanggalValid(isoMatch[1], isoMatch[2], isoMatch[3]);
+      const dmyMatch = raw.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
+      if (dmyMatch) return buatTanggalValid(dmyMatch[3], dmyMatch[2], dmyMatch[1]);
+      const myMatch = raw.match(/^(\d{1,2})[-/.](\d{4})$/);
+      if (myMatch) {
+        const tahun = Number(myMatch[2]), bulan = Number(myMatch[1]);
+        if (bulan >= 1 && bulan <= 12 && tahun >= 1900 && tahun <= 2100) {
+          return buatTanggalValid(tahun, bulan, new Date(tahun, bulan, 0).getDate());
+        }
+      }
+      if (/^\d{4}$/.test(raw)) return buatTanggalValid(raw, 12, 31);
+      const parsed = new Date(raw);
+      if (!isNaN(parsed.getTime())) return buatTanggalValid(parsed.getFullYear(), parsed.getMonth() + 1, parsed.getDate());
+      return null;
+    }
+
+    function hitungSelisihKalender(tglAwal, tglAkhir) {
+      let start = new Date(tglAwal.getFullYear(), tglAwal.getMonth(), tglAwal.getDate());
+      let end = new Date(tglAkhir.getFullYear(), tglAkhir.getMonth(), tglAkhir.getDate());
+      if (end < start) { const temp = start; start = end; end = temp; }
+      let tahun = end.getFullYear() - start.getFullYear();
+      let bulan = end.getMonth() - start.getMonth();
+      let hari = end.getDate() - start.getDate();
+      if (hari < 0) {
+        bulan -= 1;
+        hari += new Date(end.getFullYear(), end.getMonth(), 0).getDate();
+      }
+      if (bulan < 0) { tahun -= 1; bulan += 12; }
+      const bagian = [];
+      if (tahun > 0) bagian.push(`${tahun} tahun`);
+      if (bulan > 0) bagian.push(`${bulan} bulan`);
+      if (hari > 0 || bagian.length === 0) bagian.push(`${hari} hari`);
+      return bagian.join(' ');
+    }
+
+    function hitungBatasSatuTahun(hariIni) {
+      const targetTahun = hariIni.getFullYear() + 1;
+      const targetBulan = hariIni.getMonth();
+      const hariTerakhirBulan = new Date(targetTahun, targetBulan + 1, 0).getDate();
+      return new Date(targetTahun, targetBulan, Math.min(hariIni.getDate(), hariTerakhirBulan));
+    }
+
+    function hitungSisaExpiredTeks(expStr) {
+      const tanggalTarget = parseTanggalExp(expStr);
+      if (!tanggalTarget || isNaN(tanggalTarget.getTime())) return null;
+      const sekarang = new Date();
+      const hariIni = new Date(sekarang.getFullYear(), sekarang.getMonth(), sekarang.getDate());
+      const batasSatuTahun = hitungBatasSatuTahun(hariIni);
+      if (tanggalTarget.getTime() === hariIni.getTime()) return { teks: 'Expired hari ini', kelas: 'text-warning fw-semibold' };
+      if (tanggalTarget < hariIni) return { teks: `Sudah expired (${hitungSelisihKalender(tanggalTarget, hariIni)} lalu)`, kelas: 'text-danger fw-semibold' };
+      const kelas = tanggalTarget <= batasSatuTahun ? 'text-warning fw-semibold' : 'text-success fw-medium';
+      return { teks: `Sisa expired: ${hitungSelisihKalender(hariIni, tanggalTarget)} lagi`, kelas: kelas };
+    }
+
+    function evaluasiStatusExpired(expStr) {
+      const raw = String(expStr || '').trim();
+      if (!raw) return { status: 'kosong', label: 'Belum Diisi', badge: 'bg-light text-muted border', prioritas: 4 };
+      const lower = raw.toLowerCase();
+      if (lower.includes('expired') || lower.includes('kadaluarsa')) return { status: 'sudah', label: 'Sudah Expired', badge: 'bg-danger-subtle text-danger', prioritas: 1 };
+      const tanggalTarget = parseTanggalExp(raw);
+      if (!tanggalTarget || isNaN(tanggalTarget.getTime())) return { status: 'kosong', label: 'Format Teks / Non-Tanggal', badge: 'bg-light text-muted border', prioritas: 4 };
+      const sekarang = new Date();
+      const hariIni = new Date(sekarang.getFullYear(), sekarang.getMonth(), sekarang.getDate());
+      const batasSatuTahun = hitungBatasSatuTahun(hariIni);
+      if (tanggalTarget < hariIni) return { status: 'sudah', label: `Sudah Expired (${hitungSelisihKalender(tanggalTarget, hariIni)} lalu)`, badge: 'bg-danger-subtle text-danger', prioritas: 1 };
+      if (tanggalTarget <= batasSatuTahun) return { status: 'segera', label: tanggalTarget.getTime() === hariIni.getTime() ? 'Expired Hari Ini' : `Segera Expired (${hitungSelisihKalender(hariIni, tanggalTarget)} lagi)`, badge: 'bg-warning-subtle text-warning-emphasis', prioritas: 2 };
+      return { status: 'aman', label: `Masih Berlaku (${hitungSelisihKalender(hariIni, tanggalTarget)} lagi)`, badge: 'bg-success-subtle text-success', prioritas: 3 };
+    }
+
+    function ambilLabelUnitDashboard(item) {
+      const kandidat = [item.unitPemilik, item.garduInduk, item.unitLayanan, item.unitPelaksana, item.unitInduk, item.pusat];
+      return kandidat.map(v => String(v || '').trim()).find(v => v && v !== '-' && !isNilaiKondisiBukanUnit_(v) && !isUrlFotoBukanKondisi_(v)) || 'Unit tidak tercatat';
+    }
+
+    function perbaruiOpsiFilterDashboard(data) {
+      const el = document.getElementById('filterDashboardUnit');
+      if (!el) return;
+      const sebelumnya = el.value;
+      const unit = [...new Set((data || []).map(ambilLabelUnitDashboard))].sort((a,b) => a.localeCompare(b,'id'));
+      el.innerHTML = '<option value="">Semua Unit (Sesuai Hak Akses)</option>';
+      unit.forEach(nama => {
+        const opt = document.createElement('option'); opt.value = nama; opt.textContent = nama;
+        if (nama.toLowerCase() === String(sebelumnya).toLowerCase()) opt.selected = true;
+        el.appendChild(opt);
+      });
+    }
+
+    function buatBarDashboard(label, jumlah, total, warna) {
+      const persen = total > 0 ? Math.round(jumlah / total * 100) : 0;
+      return `<div class="dash-bar-row"><div class="text-truncate" title="${escapeHtml(label)}">${escapeHtml(label)}</div><div class="dash-bar-track"><div class="dash-bar-fill" style="width:${persen}%;background:${warna || 'linear-gradient(90deg,#0f766e,#14b8a6)'}"></div></div><div class="fw-semibold text-end">${jumlah} <span class="text-muted fw-normal">(${persen}%)</span></div></div>`;
+    }
+
+    function renderDashboardMonitoring() {
+      const sumber = filterAlatSesuaiHakUnitUser(daftarSeluruhAlat);
+      const unitDipilih = String((document.getElementById('filterDashboardUnit') || {}).value || '').trim().toLowerCase();
+      const data = unitDipilih ? sumber.filter(item => ambilLabelUnitDashboard(item).toLowerCase() === unitDipilih) : sumber;
+      const total = data.length;
+      let baik=0, kurang=0, rusak=0, kondisiKosong=0, expSudah=0, expSegera=0, expAman=0, expKosong=0, foto=0, serial=0, keterangan=0;
+      const unitMap = {};
+      data.forEach(item => {
+        const kondisi = String(item.kondisi || '').trim().toLowerCase();
+        if (kondisi.includes('baik') && !kondisi.includes('kurang')) baik++;
+        else if (kondisi.includes('kurang')) kurang++;
+        else if (kondisi.includes('rusak') || kondisi.includes('tidak layak') || kondisi.includes('expired')) rusak++;
+        else kondisiKosong++;
+        const exp = evaluasiStatusExpired(item.exp).status;
+        if (exp === 'sudah') expSudah++;
+        else if (exp === 'segera') expSegera++;
+        else if (exp === 'aman') expAman++;
+        else expKosong++;
+        if (item.fotoUrl) foto++;
+        if (item.serialNumber) serial++;
+        if (item.keterangan) keterangan++;
+        const u = ambilLabelUnitDashboard(item); unitMap[u] = (unitMap[u] || 0) + 1;
+      });
+      const pct = n => total ? Math.round(n / total * 100) : 0;
+      const set = (id,val) => { const el=document.getElementById(id); if(el) el.textContent=val; };
+      set('dashTotal',total); set('dashBaik',baik); set('dashBaikPct',pct(baik)+'% dari total');
+      set('dashPerhatian',kurang+rusak); set('dashExpired',expSudah); set('dashExpiredPct',pct(expSudah)+'% dari total');
+      set('infoDashboard',`Menampilkan ${total} dari ${sumber.length} data alat sesuai hak akses${unitDipilih ? ' · Filter: '+(document.getElementById('filterDashboardUnit').selectedOptions[0].textContent) : ''}`);
+      set('dashboardLastUpdate','Pembaruan: '+new Date().toLocaleString('id-ID'));
+      document.getElementById('dashChartKondisi').innerHTML = total ? [
+        ['Baik',baik,'#16a34a'],['Kurang Baik',kurang,'#d97706'],['Rusak / Tidak Layak',rusak,'#dc2626'],['Belum Diisi',kondisiKosong,'#94a3b8']
+      ].map(x=>buatBarDashboard(x[0],x[1],total,x[2])).join('') : '<div class="text-muted small">Belum ada data inventaris.</div>';
+      document.getElementById('dashChartExpired').innerHTML = total ? [
+        ['Sudah Expired',expSudah,'#dc2626'],['Segera Expired ≤ 1 Tahun',expSegera,'#d97706'],['Masih Berlaku',expAman,'#16a34a'],['Belum ada tanggal valid',expKosong,'#94a3b8']
+      ].map(x=>buatBarDashboard(x[0],x[1],total,x[2])).join('') : '<div class="text-muted small">Belum ada data inventaris.</div>';
+      const unitList=Object.entries(unitMap).sort((a,b)=>b[1]-a[1]).slice(0,8);
+      document.getElementById('dashChartUnit').innerHTML = unitList.length ? unitList.map(x=>buatBarDashboard(x[0],x[1],total)).join('') : '<div class="text-muted small">Belum ada data unit.</div>';
+      document.getElementById('dashKelengkapan').innerHTML = [
+        ['Foto tersedia',foto],['Serial number terisi',serial],['Keterangan terisi',keterangan]
+      ].map(x=>`<div class="dash-alert-row"><span>${x[0]}</span><strong>${x[1]} / ${total} (${pct(x[1])}%)</strong></div>`).join('') || '<div class="text-muted small">Belum ada data.</div>';
+      const alerts=[['Expired',expSudah,'text-danger'],['Segera expired',expSegera,'text-warning'],['Kurang baik / rusak',kurang+rusak,'text-danger'],['Kondisi belum diisi',kondisiKosong,'text-muted']].filter(x=>x[1]>0);
+      document.getElementById('dashAlertList').innerHTML = alerts.length ? alerts.map(x=>`<div class="dash-alert-row"><span>${x[0]}</span><strong class="${x[2]}">${x[1]} alat</strong></div>`).join('') : '<div class="small text-success">Tidak ada temuan prioritas pada filter ini.</div>';
+    }
+
+    function renderAnalisaData() {
+      const dataAnalisa = filterAlatSesuaiHakUnitUser(daftarSeluruhAlat);
+      const total = dataAnalisa.length;
+      document.getElementById('infoStatusAnalisa').textContent = `Berdasarkan ${total} data alat pada unit Anda & unit di bawahnya`;
+
+      let baik = 0, kurang = 0, rusak = 0, belumDiisi = 0, berfoto = 0;
+      let expSudah = 0, expSegera = 0, expAman = 0, expKosong = 0;
+      const mapBarang = {}, mapMerk = {}, daftarPerhatianExp = [];
+
+      dataAnalisa.forEach(item => {
+        const rawK = String(item.kondisi || '').trim();
+        const k = isUrlFotoBukanKondisi_(rawK) ? '' : rawK.toLowerCase();
+        let kategoriKondisi = 'lain';
+
+        if (k.includes('baik') && !k.includes('kurang')) { baik++; kategoriKondisi = 'baik'; }
+        else if (k.includes('kurang')) { kurang++; kategoriKondisi = 'kurang'; }
+        else if (k.includes('rusak') || k.includes('tidak layak') || k.includes('expired')) { rusak++; kategoriKondisi = 'rusak'; }
+        else belumDiisi++;
+
+        if (item.fotoUrl) berfoto++;
+
+        const infoExp = evaluasiStatusExpired(item.exp);
+        if (infoExp.status === 'sudah') { expSudah++; daftarPerhatianExp.push({ item, infoExp }); }
+        else if (infoExp.status === 'segera') { expSegera++; daftarPerhatianExp.push({ item, infoExp }); }
+        else if (infoExp.status === 'aman') expAman++;
+        else expKosong++;
+
+        const namaBrg = item.namaBarang || 'Tanpa Nama';
+        if (!mapBarang[namaBrg]) mapBarang[namaBrg] = { nama: namaBrg, total: 0, baik: 0, bermasalah: 0 };
+        mapBarang[namaBrg].total++;
+        if (kategoriKondisi === 'baik') mapBarang[namaBrg].baik++;
+        if (kategoriKondisi === 'kurang' || kategoriKondisi === 'rusak') mapBarang[namaBrg].bermasalah++;
+
+        const namaMerk = item.merk || 'Tidak Tercatat';
+        mapMerk[namaMerk] = (mapMerk[namaMerk] || 0) + 1;
+      });
+
+      const persenBaik = total > 0 ? Math.round((baik / total) * 100) : 0;
+      document.getElementById('kpiTotalAlat').textContent = total;
+      document.getElementById('kpiInfoFoto').textContent = `${berfoto} berfoto`;
+      document.getElementById('kpiKondisiBaik').textContent = baik;
+      document.getElementById('kpiPersenBaik').textContent = `${persenBaik}% dari total`;
+      document.getElementById('kpiKondisiKurang').textContent = kurang;
+      document.getElementById('kpiKondisiRusak').textContent = rusak;
+      document.getElementById('kpiKondisiLain').textContent = `${belumDiisi} belum diisi`;
+      document.getElementById('kpiExpSudah').textContent = expSudah;
+      document.getElementById('kpiExpSegera').textContent = expSegera;
+      document.getElementById('kpiExpAman').textContent = expAman;
+      document.getElementById('kpiExpKosong').textContent = expKosong;
+
+      const wadahExpired = document.getElementById('wadahAnalisaExpired');
+      daftarPerhatianExp.sort((a, b) => a.infoExp.prioritas - b.infoExp.prioritas);
+
+      wadahExpired.innerHTML = daftarPerhatianExp.length === 0
+        ? '<tr><td colspan="5" class="text-center text-muted small py-3">Tidak ada alat yang sudah expired atau segera expired dalam 1 tahun.</td></tr>'
+        : daftarPerhatianExp.map(({ item, infoExp }) => {
+            const merkTipe = [item.merk, item.tipe].filter(Boolean).join(' / ') || '-';
+            return `<tr><td><span class="badge bg-secondary-subtle text-dark">${escapeHtml(String(item.no || '-'))}</span></td><td class="fw-semibold">${escapeHtml(item.namaBarang || '-')}</td><td>${escapeHtml(merkTipe)}</td><td>${escapeHtml(item.exp || '-')}</td><td><span class="badge ${infoExp.badge}">${escapeHtml(infoExp.label)}</span></td></tr>`;
+          }).join('');
+
+      const wadahBarang = document.getElementById('wadahAnalisaBarang');
+      const listBarang = Object.values(mapBarang).sort((a, b) => b.total - a.total);
+      wadahBarang.innerHTML = listBarang.length === 0
+        ? '<tr><td colspan="5" class="text-center text-muted small py-3">Belum ada data untuk dianalisa.</td></tr>'
+        : listBarang.map(b => {
+            const pct = total > 0 ? Math.round((b.total / total) * 100) : 0;
+            return `<tr><td class="fw-semibold">${escapeHtml(b.nama)}</td><td><span class="badge bg-secondary-subtle text-dark">${b.total}</span></td><td style="min-width: 140px;"><div class="d-flex justify-content-between small text-muted"><span>${pct}%</span></div><div class="bar-track"><div class="bar-fill" style="width: ${pct}%;"></div></div></td><td class="text-success fw-semibold">${b.baik}</td><td class="${b.bermasalah > 0 ? 'text-danger fw-semibold' : 'text-muted'}">${b.bermasalah}</td></tr>`;
+          }).join('');
+
+      const wadahMerk = document.getElementById('wadahAnalisaMerk');
+      const listMerk = Object.entries(mapMerk).sort((a, b) => b[1] - a[1]);
+      wadahMerk.innerHTML = listMerk.length === 0
+        ? '<tr><td colspan="3" class="text-center text-muted small py-3">Belum ada data merk untuk dianalisa.</td></tr>'
+        : listMerk.map(([merk, jml]) => {
+            const pct = total > 0 ? Math.round((jml / total) * 100) : 0;
+            return `<tr><td class="fw-semibold">${escapeHtml(merk)}</td><td><span class="badge bg-secondary-subtle text-dark">${jml}</span></td><td style="min-width: 140px;"><div class="d-flex justify-content-between small text-muted"><span>${pct}%</span></div><div class="bar-track"><div class="bar-fill" style="width: ${pct}%;"></div></div></td></tr>`;
+          }).join('');
+    }
+
+    function renderDaftarAlatTersaring() {
+      const wadah = document.getElementById('wadahDaftarAlat');
+      const info = document.getElementById('infoJumlahAlat');
+      const unitDipilih = (document.getElementById('filterUnitAlat') && document.getElementById('filterUnitAlat').value || '').trim().toLowerCase();
+      const kataKunci = (document.getElementById('cariDaftarAlat').value || '').trim().toLowerCase();
+      const modeSort = (document.getElementById('sortExpiredAlat').value || 'default');
+
+      const alatBerhak = filterAlatSesuaiHakUnitUser(daftarSeluruhAlat);
+
+      let hasil = !unitDipilih
+        ? alatBerhak.slice()
+        : alatBerhak.filter(item => {
+            const kandidat = [item.unitPemilik, item.garduInduk, item.unitLayanan, item.unitPelaksana, item.unitInduk, item.pusat];
+            const unitItem = kandidat.map(v => String(v || '').trim()).find(v => v && v !== '-' && !isNilaiKondisiBukanUnit_(v) && !isUrlFotoBukanKondisi_(v)) || '';
+            return unitItem.toLowerCase() === unitDipilih;
+          });
+
+      if (kataKunci) {
+        hasil = hasil.filter(item => {
+          const sisaExp = hitungSisaExpiredTeks(item.exp);
+          const gabungan = [item.no, item.pusat, item.unitInduk, item.unitPelaksana, item.unitLayanan, item.garduInduk, item.unitPemilik, item.namaBarang, item.merk, item.tipe, item.serialNumber, item.kondisi, item.keterangan, item.exp, sisaExp ? sisaExp.teks : ''].join(' ').toLowerCase();
+          return gabungan.includes(kataKunci);
+        });
+      }
+
+      if (modeSort === 'exp_sudah') hasil = hasil.filter(item => evaluasiStatusExpired(item.exp).status === 'sudah');
+      else if (modeSort === 'exp_segera') hasil = hasil.filter(item => evaluasiStatusExpired(item.exp).status === 'segera');
+
+      if (modeSort === 'exp_asc' || modeSort === 'exp_sudah' || modeSort === 'exp_segera') {
+        hasil.sort((a, b) => {
+          const tglA = parseTanggalExp(a.exp), tglB = parseTanggalExp(b.exp);
+          const validA = tglA && !isNaN(tglA.getTime()), validB = tglB && !isNaN(tglB.getTime());
+          if (validA && validB) return tglA.getTime() - tglB.getTime();
+          if (validA) return -1; if (validB) return 1;
+          return (Number(a.no) || 0) - (Number(b.no) || 0);
+        });
+      } else if (modeSort === 'exp_desc') {
+        hasil.sort((a, b) => {
+          const tglA = parseTanggalExp(a.exp), tglB = parseTanggalExp(b.exp);
+          const validA = tglA && !isNaN(tglA.getTime()), validB = tglB && !isNaN(tglB.getTime());
+          if (validA && validB) return tglB.getTime() - tglA.getTime();
+          if (validA) return -1; if (validB) return 1;
+          return (Number(a.no) || 0) - (Number(b.no) || 0);
+        });
+      }
+
+      info.textContent = `Menampilkan ${hasil.length} dari ${alatBerhak.length} alat pada unit Anda & unit di bawahnya`;
+
+      if (hasil.length === 0) {
+        wadah.innerHTML = '<tr><td colspan="8" class="text-center text-muted small py-4">Tidak ada data alat yang cocok.</td></tr>';
+        return;
+      }
+
+      wadah.innerHTML = hasil.map(item => {
+        const kondisiBersih = isUrlFotoBukanKondisi_(item.kondisi) ? '' : String(item.kondisi || '').trim();
+        const badgeClass = getBadgeKondisi(kondisiBersih);
+        const merkTipe = [item.merk, item.tipe].filter(Boolean).join(' / ') || '-';
+        const sisaExp = hitungSisaExpiredTeks(item.exp);
+        const bagianKet = [];
+        if (item.keterangan) bagianKet.push(`<div>${escapeHtml(item.keterangan)}</div>`);
+        if (sisaExp) bagianKet.push(`<div class="small ${sisaExp.kelas}">${escapeHtml(sisaExp.teks)}</div>`);
+        const isiKeterangan = bagianKet.length > 0 ? bagianKet.join('') : '<span class="text-muted">-</span>';
+
+        const kandidatUnit = [item.unitPemilik, item.garduInduk, item.unitLayanan, item.unitPelaksana, item.unitInduk, item.pusat];
+        const unitTampil = kandidatUnit.map(v => String(v || '').trim()).find(v => v && v !== '-' && !isNilaiKondisiBukanUnit_(v) && !isUrlFotoBukanKondisi_(v)) || '-';
+        const subUnit = [item.pusat, item.unitInduk, item.unitPelaksana, item.unitLayanan].filter(Boolean).join(' • ');
+        const indexDataAlat = daftarSeluruhAlat.indexOf(item);
+
+        return `
+          <tr>
+            <td><span class="badge bg-secondary-subtle text-dark">${escapeHtml(String(item.no || '-'))}</span></td>
+            <td><div class="fw-semibold">${escapeHtml(unitTampil)}</div>${subUnit ? `<div class="small text-muted">${escapeHtml(subUnit)}</div>` : ''}</td>
+            <td class="fw-semibold">${escapeHtml(item.namaBarang || '-')}</td>
+            <td>${escapeHtml(merkTipe)}</td>
+            <td>${escapeHtml(item.serialNumber || '-')}</td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(kondisiBersih || 'Belum Diisi')}</span></td>
+            <td>${isiKeterangan}</td>
+            <td><button type="button" class="btn btn-sm btn-outline-accent" onclick="bukaDetailAlat(${indexDataAlat})">Detail</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function buatModalDetailAlat_() {
+      let overlay = document.getElementById('modalDetailAlatK3');
+      if (overlay) return overlay;
+      overlay = document.createElement('div');
+      overlay.id = 'modalDetailAlatK3';
+      overlay.className = 'detail-alat-overlay';
+      overlay.innerHTML = `
+        <div class="detail-alat-modal">
+          <div class="detail-alat-header">
+            <div><div class="small text-white-50">INFORMASI INVENTARIS K3</div><h5 id="judulDetailAlatK3" class="mb-0 fw-bold">Detail Alat</h5></div>
+            <button type="button" class="btn btn-sm btn-outline-light" onclick="tutupDetailAlat()">✕ Tutup</button>
+          </div>
+          <div id="isiDetailAlatK3" class="detail-alat-body"></div>
+        </div>
+      `;
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) tutupDetailAlat(); });
+      document.body.appendChild(overlay);
+      return overlay;
+    }
+
+    function labelDetailAlat_(key) {
+      const labels = {
+        no: 'Nomor', pusat: 'Pusat', unitInduk: 'Unit Induk', unitPelaksana: 'Unit Pelaksana', unitLayanan: 'Unit Layanan',
+        garduInduk: 'Gardu Induk', unitPemilik: 'Unit Pemilik', namaBarang: 'Nama Barang', merk: 'Merk', tipe: 'Tipe',
+        serialNumber: 'Serial Number', madeIn: 'Made In', akurasi: 'Akurasi', rangePengukuran: 'Range Pengukuran',
+        berat: 'Berat', dimension: 'Dimension', power: 'Power', tahunPerolehan: 'Tahun Perolehan', tahunProduksi: 'Tahun Produksi',
+        mfd: 'MFD', exp: 'Expired / Masa Berlaku', userManual: 'User Manual', kalibrasi: 'Kalibrasi', kondisi: 'Kondisi', keterangan: 'Keterangan'
+      };
+      return labels[key] || String(key).replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
+    }
+
+    function buatUrlTampilFoto_(url) {
+      const raw = String(url || '').trim();
+      if (!raw) return '';
+      let fileId = '';
+      let match = raw.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/i);
+      if (match) fileId = match[1];
+      return fileId ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(fileId) + '&sz=w1600' : raw;
+    }
+
+    function bukaDetailAlat(index) {
+      const item = daftarSeluruhAlat[Number(index)];
+      if (!item) { alert('Data alat tidak ditemukan.'); return; }
+      const overlay = buatModalDetailAlat_();
+      const isi = document.getElementById('isiDetailAlatK3');
+      document.getElementById('judulDetailAlatK3').textContent = item.namaBarang || 'Detail Alat';
+
+      const urlFotoAsli = String(item.fotoUrl || '').trim();
+      const urlFoto = buatUrlTampilFoto_(urlFotoAsli);
+      let htmlFoto = '<div class="detail-alat-foto-wrap text-muted small">Belum ada foto alat</div>';
+      if (urlFoto) {
+        const matchId = urlFotoAsli.match(/[?&]id=([a-zA-Z0-9_-]+)/i) || urlFotoAsli.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+        const urlUc = matchId ? 'https://drive.google.com/uc?export=view&id=' + encodeURIComponent(matchId[1]) : urlFotoAsli;
+        htmlFoto = `
+          <div class="detail-alat-foto-wrap">
+            <img class="detail-alat-foto" src="${escapeHtml(urlFoto)}" alt="Foto Alat"
+              onerror="if (!this.dataset.cobaCadangan) { this.dataset.cobaCadangan='1'; this.src='${escapeHtml(urlUc)}'; } else { this.parentElement.innerHTML='<div class=\'text-muted small text-center\'>Foto tidak dapat ditampilkan. Pastikan folder Drive dibagikan publik (Viewer).</div>'; }">
+          </div>
+        `;
+      }
+
+      const fieldPrioritas = ['no', 'pusat', 'unitInduk', 'unitPelaksana', 'unitLayanan', 'garduInduk', 'unitPemilik', 'namaBarang', 'merk', 'tipe', 'serialNumber', 'madeIn', 'akurasi', 'rangePengukuran', 'berat', 'dimension', 'power', 'tahunPerolehan', 'tahunProduksi', 'exp', 'userManual', 'kalibrasi', 'kondisi', 'keterangan'];
+      const urutKeys = fieldPrioritas.filter(k => Object.keys(item).includes(k));
+      const htmlFields = urutKeys.map(key => {
+        let value = item[key];
+        if (value === null || value === undefined || value === '') value = '-';
+        return `<div class="detail-alat-item"><div class="detail-alat-label">${escapeHtml(labelDetailAlat_(key))}</div><div class="detail-alat-value">${escapeHtml(String(value))}</div></div>`;
+      }).join('');
+
+      isi.innerHTML = `${htmlFoto}<div class="detail-alat-grid">${htmlFields}</div>`;
+      overlay.classList.add('aktif');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function tutupDetailAlat() {
+      const overlay = document.getElementById('modalDetailAlatK3');
+      if (overlay) overlay.classList.remove('aktif');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tutupDetailAlat(); });
+
+    function getBadgeKondisi(kondisi) {
+      const k = String(kondisi || '').toLowerCase();
+      if (k.includes('baik') && !k.includes('kurang')) return 'bg-success-subtle text-success';
+      if (k.includes('kurang')) return 'bg-warning-subtle text-warning-emphasis';
+      if (k.includes('rusak') || k.includes('tidak layak') || k.includes('expired')) return 'bg-danger-subtle text-danger';
+      return 'bg-light text-muted border';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function tampilkanPreviewFoto() {
+      const fileInput = document.getElementById('fotoFile');
+      const box = document.getElementById('previewFotoBox');
+      const img = document.getElementById('previewFotoImg');
+      const nama = document.getElementById('previewFotoNama');
+
+      if (fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        const reader = new FileReader();
+        reader.onload = function (evt) { img.src = evt.target.result; nama.textContent = file.name; box.style.display = 'flex'; };
+        reader.readAsDataURL(file);
+      } else {
+        img.src = ''; nama.textContent = ''; box.style.display = 'none';
+      }
+    }
+
+    function muatDaftarBarang(namaTerpilih = '') {
+      const selectUtama = document.getElementById('namaBarang');
+      selectUtama.innerHTML = '<option value="">-- Memuat daftar barang... --</option>';
+
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (!res || res.status !== 'success') {
+            selectUtama.innerHTML = '<option value="">-- Gagal memuat daftar --</option>';
+            tampilkanNotifMaster('danger', (res && res.message) || 'Gagal memuat MasterBarang.');
+            return;
+          }
+          daftarMasterBarang = (res.data || []).slice().sort((a, b) => String(a.namaBarang || '').localeCompare(String(b.namaBarang || ''), 'id', { sensitivity: 'base' }));
+          renderDropdownBarang(namaTerpilih);
+        })
+        .withFailureHandler(function (err) {
+          selectUtama.innerHTML = '<option value="">-- Error koneksi --</option>';
+          tampilkanNotifMaster('danger', 'Kesalahan: ' + err.message);
+        })
+        .getDaftarBarang();
+    }
+
+    function renderDropdownBarang(namaTerpilih = '') {
+      const selectUtama = document.getElementById('namaBarang');
+      const selectEdit = document.getElementById('pilihItemEdit');
+
+      selectUtama.innerHTML = '<option value="">-- Pilih Nama Barang --</option>';
+      selectEdit.innerHTML = '';
+
+      if (daftarMasterBarang.length === 0) {
+        selectUtama.innerHTML = '<option value="">-- Belum ada barang standar, klik + Tambah --</option>';
+        cekDuplikasiNamaDanSerialLangsung();
+        return;
+      }
+
+      daftarMasterBarang.forEach(function (item) {
+        const optUtama = document.createElement('option');
+        optUtama.value = item.namaBarang;
+        optUtama.textContent = item.kategori ? `${item.namaBarang} (${item.kategori})` : item.namaBarang;
+        if (namaTerpilih && item.namaBarang === namaTerpilih) optUtama.selected = true;
+        selectUtama.appendChild(optUtama);
+
+        const optEdit = document.createElement('option');
+        optEdit.value = item.rowNumber;
+        optEdit.textContent = `${item.kode ? item.kode + ' - ' : ''}${item.namaBarang}`;
+        optEdit.dataset.namaBarang = item.namaBarang;
+        optEdit.dataset.kategori = item.kategori || '';
+        selectEdit.appendChild(optEdit);
+      });
+
+      cekDuplikasiNamaDanSerialLangsung();
+    }
+
+    function bukaPanelMaster(mode) {
+      const panel = document.getElementById('panelMasterBarang');
+      const judul = document.getElementById('judulPanelMaster');
+      const formTambah = document.getElementById('formTambahMaster');
+      const formEdit = document.getElementById('formEditMaster');
+
+      panel.style.display = 'block';
+      document.getElementById('notifMaster').innerHTML = '';
+
+      if (mode === 'edit') {
+        if (daftarMasterBarang.length === 0) {
+          judul.textContent = 'Edit Nama Barang Standar';
+          formTambah.style.display = 'none';
+          formEdit.style.display = 'none';
+          tampilkanNotifMaster('warning', 'Belum ada data barang di MasterBarang untuk diedit.');
+          return;
+        }
+        judul.textContent = 'Edit Nama Barang Standar';
+        formTambah.style.display = 'none';
+        formEdit.style.display = 'block';
+        const nilaiSaatIni = document.getElementById('namaBarang').value;
+        const cocok = daftarMasterBarang.find(d => d.namaBarang === nilaiSaatIni);
+        if (cocok) document.getElementById('pilihItemEdit').value = cocok.rowNumber;
+        isiFormEditDariPilihan();
+      } else {
+        judul.textContent = 'Tambah Nama Barang Standar Baru';
+        formTambah.style.display = 'block';
+        formEdit.style.display = 'none';
+        document.getElementById('inputNamaBarangBaru').value = '';
+        document.getElementById('inputKategoriBaru').value = '';
+        document.getElementById('inputNamaBarangBaru').focus();
+      }
+    }
+
+    function tutupPanelMaster() {
+      document.getElementById('panelMasterBarang').style.display = 'none';
+      document.getElementById('notifMaster').innerHTML = '';
+    }
+
+    function isiFormEditDariPilihan() {
+      const selectEdit = document.getElementById('pilihItemEdit');
+      const opsi = selectEdit.options[selectEdit.selectedIndex];
+      if (!opsi) return;
+      document.getElementById('inputNamaBarangEdit').value = opsi.dataset.namaBarang || '';
+      document.getElementById('inputKategoriEdit').value = opsi.dataset.kategori || '';
+    }
+
+    function simpanMasterBaru() {
+      const namaInput = document.getElementById('inputNamaBarangBaru');
+      const kategoriInput = document.getElementById('inputKategoriBaru');
+      const btn = document.getElementById('btnSimpanMasterBaru');
+      const namaBaru = namaInput.value.trim();
+      const kategoriBaru = kategoriInput.value.trim();
+
+      if (!namaBaru) { tampilkanNotifMaster('danger', 'Nama barang baru wajib diisi.'); namaInput.focus(); return; }
+
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      google.script.run
+        .withSuccessHandler(function (res) {
+          btn.disabled = false; btn.textContent = 'Simpan ke Standar';
+          if (!res || res.status !== 'success') { tampilkanNotifMaster('danger', (res && res.message) || 'Gagal menambah barang.'); return; }
+          tampilkanNotifMaster('success', res.message);
+          muatDaftarBarang(namaBaru);
+          namaInput.value = ''; kategoriInput.value = '';
+        })
+        .withFailureHandler(function (err) { btn.disabled = false; btn.textContent = 'Simpan ke Standar'; tampilkanNotifMaster('danger', 'Kesalahan: ' + err.message); })
+        .tambahMasterBarang(namaBaru, kategoriBaru);
+    }
+
+    function simpanMasterEdit() {
+      const selectEdit = document.getElementById('pilihItemEdit');
+      const namaEditInput = document.getElementById('inputNamaBarangEdit');
+      const kategoriEditInput = document.getElementById('inputKategoriEdit');
+      const btn = document.getElementById('btnSimpanMasterEdit');
+
+      const rowNumber = Number(selectEdit.value);
+      const namaBaru = namaEditInput.value.trim();
+      const kategoriBaru = kategoriEditInput.value.trim();
+
+      if (!rowNumber || !namaBaru) { tampilkanNotifMaster('danger', 'Pilih barang dan isi nama barang baru.'); return; }
+
+      btn.disabled = true; btn.textContent = 'Mengupdate...';
+      google.script.run
+        .withSuccessHandler(function (res) {
+          btn.disabled = false; btn.textContent = 'Update Standar';
+          if (!res || res.status !== 'success') { tampilkanNotifMaster('danger', (res && res.message) || 'Gagal mengupdate barang.'); return; }
+          tampilkanNotifMaster('success', res.message);
+          muatDaftarBarang(namaBaru);
+        })
+        .withFailureHandler(function (err) { btn.disabled = false; btn.textContent = 'Update Standar'; tampilkanNotifMaster('danger', 'Kesalahan: ' + err.message); })
+        .editMasterBarang(rowNumber, namaBaru, kategoriBaru);
+    }
+
+    function tampilkanNotifMaster(tipe, pesan) {
+      const el = document.getElementById('notifMaster');
+      el.className = `small mt-2 fw-medium text-${tipe}`;
+      el.textContent = pesan;
+    }
+
+    async function tanganiSubmitForm(e) {
+      e.preventDefault();
+      const btnSubmit = document.getElementById('btnSubmitForm');
+      const statusEl = document.getElementById('statusSubmit');
+      const fileInput = document.getElementById('fotoFile');
+
+      cekExpiredOtomatisKondisi();
+
+      if (cekDuplikasiNamaDanSerialLangsung() || sedangDuplikatLangsung) {
+        statusEl.className = 'small fw-medium text-danger';
+        statusEl.textContent = 'Tidak bisa menyimpan: kombinasi Nama Barang dan Serial Number sudah ada.';
+        document.getElementById('serialNumber').focus();
+        return;
+      }
+
+      const payload = {
+        pusat: userLoginAktif ? (userLoginAktif.pusat || 'PLN Pusat') : (document.getElementById('pusat').value || 'PLN Pusat'),
+        unitInduk: userLoginAktif ? userLoginAktif.unitInduk : document.getElementById('unitInduk').value,
+        unitPelaksana: userLoginAktif ? userLoginAktif.unitPelaksana : document.getElementById('unitPelaksana').value,
+        unitLayanan: userLoginAktif ? userLoginAktif.unitLayanan : document.getElementById('unitLayanan').value,
+        garduInduk: document.getElementById('garduInduk').value,
+        namaBarang: document.getElementById('namaBarang').value,
+        merk: document.getElementById('merk').value,
+        tipe: document.getElementById('tipe').value,
+        serialNumber: document.getElementById('serialNumber').value,
+        madeIn: document.getElementById('madeIn').value,
+        akurasi: document.getElementById('akurasi').value,
+        rangePengukuran: document.getElementById('rangePengukuran').value,
+        berat: document.getElementById('berat').value,
+        dimension: document.getElementById('dimension').value,
+        power: document.getElementById('power').value,
+        tahunPerolehan: document.getElementById('tahunPerolehan').value,
+        tahunProduksi: document.getElementById('tahunProduksi').value,
+        exp: document.getElementById('exp').value,
+        userManual: document.getElementById('userManual').value,
+        kalibrasi: document.getElementById('kalibrasi').value,
+        keterangan: document.getElementById('keterangan').value,
+        kondisi: document.getElementById('kondisi').value,
+        fotoBase64: '',
+        fotoName: ''
+      };
+
+      if (!payload.namaBarang) {
+        statusEl.className = 'small fw-medium text-danger';
+        statusEl.textContent = 'Silakan pilih Nama Barang standar terlebih dahulu.';
+        return;
+      }
+
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = 'Menyimpan...';
+      statusEl.className = 'small fw-medium text-muted';
+      statusEl.textContent = 'Mengirim data ke Spreadsheet...';
+      tampilkanLoadingInput('Menyiapkan Data Alat...', 'Sedang memproses formulir & mengompres foto sebelum dikirim.');
+
+      try {
+        if (fileInput.files && fileInput.files[0]) {
+          const file = fileInput.files[0];
+          payload.fotoBase64 = await kompresGambarKeBase64_(file);
+          payload.fotoName = file.name.replace(/\.[^.]+$/, '.jpg');
+        }
+
+        tampilkanLoadingInput(
+          'Menyimpan Data Alat...',
+          payload.fotoName ? 'Sedang mengunggah foto ke Google Drive dan mencatat data ke Sheet1...' : 'Sedang menyimpan data ke Sheet1...'
+        );
+
+        google.script.run
+          .withSuccessHandler(function (res) {
+            sembunyikanLoadingInput();
+            btnSubmit.disabled = false;
+            btnSubmit.textContent = 'Simpan Data Alat';
+
+            if (!res || res.status !== 'success') {
+              statusEl.className = 'small fw-medium text-danger';
+              statusEl.textContent = (res && res.message) || 'Gagal menyimpan data.';
+              return;
+            }
+
+            statusEl.className = 'small fw-medium text-success';
+            statusEl.textContent = res.message;
+            const barangTerpilih = payload.namaBarang;
+            document.getElementById('formAlatK3').reset();
+            terapkanUnitUserLogin();
+            document.getElementById('namaBarang').value = barangTerpilih;
+            setDefaultKondisiBaik();
+            tampilkanPreviewFoto();
+            muatDaftarSeluruhAlat(false);
+          })
+          .withFailureHandler(function (err) {
+            sembunyikanLoadingInput();
+            btnSubmit.disabled = false;
+            btnSubmit.textContent = 'Simpan Data Alat';
+            statusEl.className = 'small fw-medium text-danger';
+            statusEl.textContent = 'Error: ' + err.message;
+          })
+          .simpanDataAlat(payload);
+      } catch (err) {
+        sembunyikanLoadingInput();
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'Simpan Data Alat';
+        statusEl.className = 'small fw-medium text-danger';
+        statusEl.textContent = err.message;
+      }
+    }
+  </script>
 </body>
 </html>
