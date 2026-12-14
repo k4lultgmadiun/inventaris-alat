@@ -386,7 +386,9 @@
               Paste teks format <code>Merk: Fluke, Tipe: 17B+, SN: 12345</code>, baris per field, atau JSON — otomatis mengisi form saat di-paste.
             </div>
           </div>
-          <div class="d-flex gap-2">
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-sm btn-outline-accent py-1 px-2" onclick="isiContohFormOtomatis(0)">Contoh Isian</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2" onclick="isiContohFormOtomatis(1)">Contoh 2</button>
             <button type="button" class="btn btn-sm btn-accent py-1 px-2" onclick="terapkanAutoFillDariKotak(true)">Terapkan</button>
             <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2" onclick="bersihkanKotakAutoFill()">Bersihkan</button>
           </div>
@@ -879,6 +881,11 @@
     let sedangDuplikatLangsung = false;
     let kondisiDisetOtomatisExpired = false;
 
+    const CONTOH_ISIAN_OTOMATIS_ = [
+      'Nama Barang: Full Body Harness | Merk: Petzl | Tipe: Newton | Serial Number: SN-K3-001 | Made In: Prancis | Berat: 1.1 kg | Tahun Perolehan: 2025 | Tahun Produksi: 2024 | Exp: 31/12/2028 | User Manual: Ada | Kalibrasi: - | Kondisi: Baik | Keterangan: Lemari APD Ruang Kontrol',
+      'Nama Barang: Tester Tegangan | Merk: Fluke | Tipe: 17B+ | Serial Number: SN-K3-002 | Made In: Amerika Serikat | Akurasi: ±0.5% | Range Pengukuran: 0 - 1000 V | Berat: 0.45 kg | Dimension: 18 x 9 x 4 cm | Power: 2x AA | Tahun Perolehan: 2024 | Tahun Produksi: 2024 | Exp: 30/06/2027 | User Manual: Ada | Kalibrasi: Terkalibrasi 2026 | Kondisi: Baik | Keterangan: Box Alat Ukur'
+    ];
+
     const ALIAS_FIELD_AUTO_FILL_ = {
       namaBarang: ['nama barang', 'namabarang', 'nama alat', 'alat', 'item', 'barang'],
       merk: ['merk', 'merek', 'brand', 'pabrikan', 'manufacturer'],
@@ -1003,6 +1010,14 @@
       });
 
       return hasil;
+    }
+
+    function isiContohFormOtomatis(index = 0) {
+      const kotak = document.getElementById('kotakAutoFillForm');
+      if (!kotak) return;
+      const contoh = CONTOH_ISIAN_OTOMATIS_[index] || CONTOH_ISIAN_OTOMATIS_[0];
+      kotak.value = contoh;
+      terapkanAutoFillDariKotak(true);
     }
 
     function terapkanAutoFillDariKotak(tampilkanPesanJikaKosong = false) {
