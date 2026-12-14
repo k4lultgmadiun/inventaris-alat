@@ -115,6 +115,22 @@
       margin-bottom: 14px;
     }
 
+    .quick-fill-box {
+      background: linear-gradient(180deg, #f0fdfa 0%, #f8fafc 100%);
+      border: 1px solid rgba(15, 118, 110, 0.28);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .quick-fill-textarea {
+      min-height: 54px;
+      max-height: 150px;
+      font-size: 0.82rem;
+      resize: vertical;
+    }
+
     .top-tabs-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
 
     .nav-tab-btn {
@@ -362,6 +378,29 @@
     </div>
 
     <main id="kontenTabInput" class="main-card">
+      <div class="quick-fill-box">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+          <div>
+            <div class="fw-bold small text-dark">Isi Form Otomatis (Paste Teks / Spesifikasi)</div>
+            <div class="text-muted" style="font-size: 0.75rem;">
+              Paste teks format <code>Merk: Fluke, Tipe: 17B+, SN: 12345</code>, baris per field, atau JSON — otomatis mengisi form saat di-paste.
+            </div>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-accent py-1 px-2" onclick="terapkanAutoFillDariKotak(true)">Terapkan</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2" onclick="bersihkanKotakAutoFill()">Bersihkan</button>
+          </div>
+        </div>
+        <textarea
+          id="kotakAutoFillForm"
+          class="form-control quick-fill-textarea"
+          placeholder="Contoh paste: Nama Barang: Full Body Harnes | Merk: Petzl | Tipe: Newton | Serial Number: SN-9981 | Exp: 31/12/2027 | Kondisi: Baik"
+          onpaste="tanganiPasteOtomatisForm(event)"
+          oninput="tanganiInputOtomatisForm()"
+        ></textarea>
+        <div id="notifAutoFillForm" class="small mt-1 fw-medium" style="font-size: 0.76rem;"></div>
+      </div>
+
       <form id="formAlatK3">
         <section class="section-block">
           <div class="section-header">
@@ -839,6 +878,235 @@
     let indexUnitAktif = 0;
     let sedangDuplikatLangsung = false;
     let kondisiDisetOtomatisExpired = false;
+
+    const ALIAS_FIELD_AUTO_FILL_ = {
+      namaBarang: ['nama barang', 'namabarang', 'nama alat', 'alat', 'item', 'barang'],
+      merk: ['merk', 'merek', 'brand', 'pabrikan', 'manufacturer'],
+      tipe: ['tipe', 'type', 'model'],
+      serialNumber: ['serial number', 'serialnumber', 'serial', 'no seri', 'nomor seri', 'sn', 's/n'],
+      madeIn: ['made in', 'madein', 'buatan', 'negara asal', 'origin'],
+      akurasi: ['akurasi', 'accuracy', 'ketelitian'],
+      rangePengukuran: ['range pengukuran', 'rangepengukuran', 'range', 'jangkauan', 'pengukuran', 'kapasitas ukur'],
+      berat: ['berat', 'weight', 'bobot'],
+      dimension: ['dimension', 'dimensi', 'ukuran', 'size'],
+      power: ['power', 'daya', 'sumber daya', 'baterai', 'battery'],
+      tahunPerolehan: ['tahun perolehan', 'tahunperolehan', 'perolehan', 'th perolehan'],
+      tahunProduksi: ['tahun produksi', 'tahunproduksi', 'produksi', 'mfg', 'mfd', 'th produksi'],
+      exp: ['exp', 'expired', 'kadaluarsa', 'masa berlaku', 'berlaku sampai'],
+      userManual: ['user manual', 'usermanual', 'manual', 'buku manual', 'petunjuk'],
+      kalibrasi: ['kalibrasi', 'calibration', 'tgl kalibrasi', 'tanggal kalibrasi'],
+      kondisi: ['kondisi', 'condition', 'status kondisi', 'keadaan'],
+      keterangan: ['keterangan', 'catatan', 'lokasi', 'lokasi simpan', 'notes', 'ket'],
+      garduInduk: ['gardu induk', 'garduinduk', 'gi']
+    };
+
+    function normalisasiKunciField_(key) {
+      const clean = String(key || '')
+        .toLowerCase()
+        .replace(/[*()[\]]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      for (const [targetField, aliases] of Object.entries(ALIAS_FIELD_AUTO_FILL_)) {
+        if (targetField.toLowerCase() === clean || aliases.includes(clean)) {
+          return targetField;
+        }
+      }
+      return '';
+    }
+
+    function cocokkanNamaBarangStandar_(nilaiInput) {
+      const select = document.getElementById('namaBarang');
+      if (!select || !nilaiInput) return '';
+      const target = String(nilaiInput).trim().toLowerCase();
+
+      const exact = Array.from(select.options).find(opt =>
+        opt.value && opt.value.trim().toLowerCase() === target
+      );
+      if (exact) return exact.value;
+
+      const partial = Array.from(select.options).find(opt =>
+        opt.value && (
+          opt.value.toLowerCase().includes(target) ||
+          target.includes(opt.value.toLowerCase())
+        )
+      );
+      return partial ? partial.value : '';
+    }
+
+    function cocokkanNilaiKondisi_(nilaiInput) {
+      const select = document.getElementById('kondisi');
+      if (!select || !nilaiInput) return '';
+      const clean = String(nilaiInput).trim().toLowerCase();
+
+      const exact = Array.from(select.options).find(opt =>
+        opt.value && opt.value.toLowerCase() === clean
+      );
+      if (exact) return exact.value;
+
+      if (clean.includes('expired') || clean.includes('kadaluarsa')) return 'Expired';
+      if (clean.includes('rusak') || clean.includes('tidak layak')) return 'Rusak / Tidak Layak';
+      if (clean.includes('kurang') || clean.includes('perbaikan')) return 'Kurang Baik / Perlu Perbaikan';
+      if (clean.includes('baik')) return 'Baik';
+      return '';
+    }
+
+    function parseTeksAutoFill_(rawText) {
+      const teks = String(rawText || '').trim();
+      const hasil = {};
+      if (!teks) return hasil;
+
+      if ((teks.startsWith('{') && teks.endsWith('}')) || (teks.startsWith('[') && teks.endsWith(']'))) {
+        try {
+          const parsed = JSON.parse(teks);
+          const obj = Array.isArray(parsed) ? parsed[0] : parsed;
+          if (obj && typeof obj === 'object') {
+            Object.entries(obj).forEach(([k, v]) => {
+              const field = normalisasiKunciField_(k);
+              if (field && v !== null && v !== undefined && String(v).trim() !== '') {
+                hasil[field] = String(v).trim();
+              }
+            });
+            return hasil;
+          }
+        } catch (e) {}
+      }
+
+      const segmen = teks
+        .split(/\r?\n|\s*[|;]\s*/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      segmen.forEach(baris => {
+        const idxPemisah = baris.search(/[:=]/);
+        if (idxPemisah > -1) {
+          const kunci = baris.slice(0, idxPemisah).trim();
+          const nilai = baris.slice(idxPemisah + 1).trim();
+          const field = normalisasiKunciField_(kunci);
+          if (field && nilai) {
+            hasil[field] = nilai;
+            return;
+          }
+        }
+
+        const pasanganKoma = baris.split(/\s*,\s*/);
+        if (pasanganKoma.length > 1 && pasanganKoma.some(p => /[:=]/.test(p))) {
+          pasanganKoma.forEach(part => {
+            const idx = part.search(/[:=]/);
+            if (idx > -1) {
+              const field = normalisasiKunciField_(part.slice(0, idx).trim());
+              const val = part.slice(idx + 1).trim();
+              if (field && val) hasil[field] = val;
+            }
+          });
+        }
+      });
+
+      return hasil;
+    }
+
+    function terapkanAutoFillDariKotak(tampilkanPesanJikaKosong = false) {
+      const kotak = document.getElementById('kotakAutoFillForm');
+      const notif = document.getElementById('notifAutoFillForm');
+      if (!kotak || !notif) return;
+
+      const raw = kotak.value.trim();
+      if (!raw) {
+        notif.className = 'small mt-1 fw-medium text-muted';
+        notif.textContent = tampilkanPesanJikaKosong ? 'Kotak paste masih kosong.' : '';
+        return;
+      }
+
+      const dataTerbaca = parseTeksAutoFill_(raw);
+      const keys = Object.keys(dataTerbaca);
+      if (!keys.length) {
+        notif.className = 'small mt-1 fw-medium text-warning';
+        notif.textContent = 'Format belum dikenali. Gunakan format "Nama Field: Nilai" (contoh: Merk: Fluke | Tipe: 17B+).';
+        return;
+      }
+
+      let jumlahTerisi = 0;
+      const catatanBarang = [];
+
+      keys.forEach(field => {
+        const nilai = dataTerbaca[field];
+        if (!nilai) return;
+
+        if (field === 'namaBarang') {
+          const cocok = cocokkanNamaBarangStandar_(nilai);
+          const selectBarang = document.getElementById('namaBarang');
+          if (cocok && selectBarang) {
+            selectBarang.value = cocok;
+            jumlahTerisi++;
+          } else {
+            catatanBarang.push(`Nama Barang: ${nilai}`);
+          }
+          return;
+        }
+
+        if (field === 'kondisi') {
+          const kondisiCocok = cocokkanNilaiKondisi_(nilai);
+          const selectKondisi = document.getElementById('kondisi');
+          if (kondisiCocok && selectKondisi) {
+            selectKondisi.value = kondisiCocok;
+            tandaiKondisiManual();
+            jumlahTerisi++;
+          }
+          return;
+        }
+
+        const el = document.getElementById(field);
+        if (el && !el.readOnly && !el.disabled) {
+          el.value = nilai;
+          jumlahTerisi++;
+        }
+      });
+
+      if (catatanBarang.length) {
+        const ketEl = document.getElementById('keterangan');
+        if (ketEl) {
+          const gabungan = catatanBarang.join(' | ');
+          ketEl.value = ketEl.value ? `${ketEl.value} (${gabungan})` : gabungan;
+          jumlahTerisi++;
+        }
+      }
+
+      cekExpiredOtomatisKondisi();
+      cekDuplikasiNamaDanSerialLangsung();
+
+      if (jumlahTerisi > 0) {
+        notif.className = 'small mt-1 fw-medium text-success';
+        notif.textContent = catatanBarang.length
+          ? `${jumlahTerisi} field terisi otomatis. "${catatanBarang[0]}" tidak ada di daftar standar sehingga dicatat ke Keterangan.`
+          : `${jumlahTerisi} field berhasil diisi otomatis dari teks yang di-paste.`;
+      } else {
+        notif.className = 'small mt-1 fw-medium text-warning';
+        notif.textContent = 'Tidak ada field yang cocok untuk diisi otomatis.';
+      }
+    }
+
+    function tanganiPasteOtomatisForm(e) {
+      const clipboardData = e && e.clipboardData ? e.clipboardData.getData('text') : '';
+      if (clipboardData) {
+        setTimeout(() => terapkanAutoFillDariKotak(false), 0);
+      }
+    }
+
+    let timerAutoFillKetik_ = null;
+    function tanganiInputOtomatisForm() {
+      clearTimeout(timerAutoFillKetik_);
+      timerAutoFillKetik_ = setTimeout(() => terapkanAutoFillDariKotak(false), 180);
+    }
+
+    function bersihkanKotakAutoFill() {
+      const kotak = document.getElementById('kotakAutoFillForm');
+      const notif = document.getElementById('notifAutoFillForm');
+      if (kotak) kotak.value = '';
+      if (notif) {
+        notif.className = 'small mt-1 fw-medium text-muted';
+        notif.textContent = '';
+      }
+    }
 
     document.addEventListener('DOMContentLoaded', function () {
       setDefaultKondisiBaik();
@@ -2240,6 +2508,7 @@
             statusEl.textContent = res.message;
             const barangTerpilih = payload.namaBarang;
             document.getElementById('formAlatK3').reset();
+            bersihkanKotakAutoFill();
             terapkanUnitUserLogin();
             document.getElementById('namaBarang').value = barangTerpilih;
             setDefaultKondisiBaik();
